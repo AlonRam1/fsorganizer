@@ -1,0 +1,9 @@
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/find-msvc-tools/266d43e119e34fcc/out/find_msvc_tools-266d43e119e34fcc.d: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/find_tools.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/tool.rs
+
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/find-msvc-tools/266d43e119e34fcc/out/libfind_msvc_tools-266d43e119e34fcc.rlib: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/find_tools.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/tool.rs
+
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/find-msvc-tools/266d43e119e34fcc/out/libfind_msvc_tools-266d43e119e34fcc.rmeta: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/find_tools.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/tool.rs
+
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/lib.rs:
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/find_tools.rs:
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.15/src/tool.rs:

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(fsorganizer)
+
+find_package(llama CONFIG REQUIRED)
+

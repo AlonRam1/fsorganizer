@@ -1,0 +1,4 @@
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/package.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/package_source.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/edit_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,10 @@
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/esaxx-rs/5170fe55847f1358/out/esaxx_rs-5170fe55847f1358.d: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/esa.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/sais.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/types.rs
+
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/esaxx-rs/5170fe55847f1358/out/libesaxx_rs-5170fe55847f1358.rlib: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/esa.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/sais.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/types.rs
+
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/release/build/esaxx-rs/5170fe55847f1358/out/libesaxx_rs-5170fe55847f1358.rmeta: /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/lib.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/esa.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/sais.rs /home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/types.rs
+
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/lib.rs:
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/esa.rs:
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/sais.rs:
+/home/big_poppa/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/esaxx-rs-0.1.10/src/types.rs:
