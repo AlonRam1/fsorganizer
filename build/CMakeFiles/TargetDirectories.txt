@@ -2,3 +2,8 @@
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/package_source.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/rebuild_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/CMakeFiles/tokenizer.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/CMakeFiles/package.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/CMakeFiles/package_source.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/CMakeFiles/edit_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/CMakeFiles/rebuild_cache.dir

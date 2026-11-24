@@ -3,3 +3,5 @@ project(fsorganizer)
 
 find_package(llama CONFIG REQUIRED)
 
+add_subdirectory(${CMAKE_SOURCE_DIR}/src/tokenizer)
+
