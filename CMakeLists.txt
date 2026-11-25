@@ -3,6 +3,8 @@ project(fsorganizer)
 
 find_package(llama CONFIG REQUIRED)
 
+include_directories(${CMAKE_SOURCE_DIR}/include)
+
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/tokenizer)
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/embedder)
 

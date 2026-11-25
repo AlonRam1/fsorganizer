@@ -1,6 +1,4 @@
-
 #include "embedder.hpp"
-
 #include <stdexcept>
 #include <string>
 
@@ -50,4 +48,46 @@ void free_embedder(embedder* instance)
 
     delete instance;
 }
+
+
+std::vector<std::vector<float>> generate_embeddings(
+    embedder* instance,
+    llama_batch& batch,
+    size_t sequence_count
+) {
+    int result = llama_decode(instance->context, batch); //run the batch through the model
+
+    if (result != 0) {
+        throw std::runtime_error("Failed to evaluate token batch");
+    }
+
+    std::vector<std::vector<float>> embeddings;
+
+	//loop through all sequences, get their respective embeddings, and push them into the returned embeddings vector
+    for (size_t sequence_index = 0;
+         sequence_index < sequence_count;
+         sequence_index++) {
+
+        float* embedding = llama_get_embeddings_seq( //llama_get_embeddigns_seq() return a pointer to the first item in a float array
+            instance->context,
+            static_cast<llama_seq_id>(sequence_index) 
+        );
+
+        if (embedding == nullptr) {
+            throw std::runtime_error(
+                "Failed to retrieve sequence embedding"
+            );
+        }
+
+        std::vector<float> sequence_embedding(
+            embedding,
+            embedding + 384
+        );
+
+        embeddings.push_back(sequence_embedding);
+    }
+
+    return embeddings;
+}
+
 

@@ -156,7 +156,7 @@ src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean:
 # Target rules for target src/lib/embedder/CMakeFiles/embedder.dir
 
 # All Build rule for target.
-src/lib/embedder/CMakeFiles/embedder.dir/all:
+src/lib/embedder/CMakeFiles/embedder.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Built target embedder"
@@ -164,7 +164,7 @@ src/lib/embedder/CMakeFiles/embedder.dir/all:
 
 # Build rule for subdir invocation for target.
 src/lib/embedder/CMakeFiles/embedder.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/embedder/CMakeFiles/embedder.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/rule
