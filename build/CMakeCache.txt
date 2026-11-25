@@ -400,6 +400,15 @@ SPM_USE_BUILTIN_PROTOBUF:BOOL=ON
 SPM_USE_EXTERNAL_ABSL:BOOL=OFF
 
 //Value Computed by CMake
+embedder_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder
+
+//Value Computed by CMake
+embedder_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+embedder_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder
+
+//Value Computed by CMake
 fsorganizer_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build
 
 //Value Computed by CMake
@@ -439,13 +448,13 @@ sentencepiece_IS_TOP_LEVEL:STATIC=OFF
 sentencepiece_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/third_party/tokenizers-cpp/sentencepiece
 
 //Value Computed by CMake
-tokenizer_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer
+tokenizer_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/tokenizer
 
 //Value Computed by CMake
 tokenizer_IS_TOP_LEVEL:STATIC=OFF
 
 //Value Computed by CMake
-tokenizer_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/src/tokenizer
+tokenizer_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer
 
 //Value Computed by CMake
 tokenizers_cpp_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp
@@ -599,7 +608,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=2
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=3
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

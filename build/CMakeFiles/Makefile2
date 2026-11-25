@@ -63,71 +63,126 @@ CMAKE_BINARY_DIR = /home/big_poppa/Desktop/personal-projects/fsorganizer/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
-all: src/tokenizer/all
+all: src/lib/tokenizer/all
+all: src/lib/embedder/all
 .PHONY : all
 
 # The main recursive "codegen" target.
-codegen: src/tokenizer/codegen
+codegen: src/lib/tokenizer/codegen
+codegen: src/lib/embedder/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
-preinstall: src/tokenizer/preinstall
+preinstall: src/lib/tokenizer/preinstall
+preinstall: src/lib/embedder/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
-clean: src/tokenizer/clean
+clean: src/lib/tokenizer/clean
+clean: src/lib/embedder/clean
 .PHONY : clean
 
 #=============================================================================
-# Directory level rules for directory src/tokenizer
+# Directory level rules for directory src/lib/embedder
 
 # Recursive "all" directory target.
-src/tokenizer/all: src/tokenizer/CMakeFiles/tokenizer.dir/all
-.PHONY : src/tokenizer/all
+src/lib/embedder/all: src/lib/embedder/CMakeFiles/embedder.dir/all
+.PHONY : src/lib/embedder/all
 
 # Recursive "codegen" directory target.
-src/tokenizer/codegen: src/tokenizer/CMakeFiles/tokenizer.dir/codegen
-.PHONY : src/tokenizer/codegen
+src/lib/embedder/codegen: src/lib/embedder/CMakeFiles/embedder.dir/codegen
+.PHONY : src/lib/embedder/codegen
 
 # Recursive "preinstall" directory target.
-src/tokenizer/preinstall:
-.PHONY : src/tokenizer/preinstall
+src/lib/embedder/preinstall:
+.PHONY : src/lib/embedder/preinstall
 
 # Recursive "clean" directory target.
-src/tokenizer/clean: src/tokenizer/CMakeFiles/tokenizer.dir/clean
-.PHONY : src/tokenizer/clean
+src/lib/embedder/clean: src/lib/embedder/CMakeFiles/embedder.dir/clean
+.PHONY : src/lib/embedder/clean
 
 #=============================================================================
-# Target rules for target src/tokenizer/CMakeFiles/tokenizer.dir
+# Directory level rules for directory src/lib/tokenizer
+
+# Recursive "all" directory target.
+src/lib/tokenizer/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
+.PHONY : src/lib/tokenizer/all
+
+# Recursive "codegen" directory target.
+src/lib/tokenizer/codegen: src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
+.PHONY : src/lib/tokenizer/codegen
+
+# Recursive "preinstall" directory target.
+src/lib/tokenizer/preinstall:
+.PHONY : src/lib/tokenizer/preinstall
+
+# Recursive "clean" directory target.
+src/lib/tokenizer/clean: src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean
+.PHONY : src/lib/tokenizer/clean
+
+#=============================================================================
+# Target rules for target src/lib/tokenizer/CMakeFiles/tokenizer.dir
 
 # All Build rule for target.
-src/tokenizer/CMakeFiles/tokenizer.dir/all:
-	$(MAKE) $(MAKESILENT) -f src/tokenizer/CMakeFiles/tokenizer.dir/build.make src/tokenizer/CMakeFiles/tokenizer.dir/depend
-	$(MAKE) $(MAKESILENT) -f src/tokenizer/CMakeFiles/tokenizer.dir/build.make src/tokenizer/CMakeFiles/tokenizer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Built target tokenizer"
-.PHONY : src/tokenizer/CMakeFiles/tokenizer.dir/all
+src/lib/tokenizer/CMakeFiles/tokenizer.dir/all:
+	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/depend
+	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target tokenizer"
+.PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 
 # Build rule for subdir invocation for target.
-src/tokenizer/CMakeFiles/tokenizer.dir/rule: cmake_check_build_system
+src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/tokenizer/CMakeFiles/tokenizer.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
-.PHONY : src/tokenizer/CMakeFiles/tokenizer.dir/rule
+.PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule
 
 # Convenience name for target.
-tokenizer: src/tokenizer/CMakeFiles/tokenizer.dir/rule
+tokenizer: src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule
 .PHONY : tokenizer
 
 # codegen rule for target.
-src/tokenizer/CMakeFiles/tokenizer.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f src/tokenizer/CMakeFiles/tokenizer.dir/build.make src/tokenizer/CMakeFiles/tokenizer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target tokenizer"
-.PHONY : src/tokenizer/CMakeFiles/tokenizer.dir/codegen
+src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target tokenizer"
+.PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
 
 # clean rule for target.
-src/tokenizer/CMakeFiles/tokenizer.dir/clean:
-	$(MAKE) $(MAKESILENT) -f src/tokenizer/CMakeFiles/tokenizer.dir/build.make src/tokenizer/CMakeFiles/tokenizer.dir/clean
-.PHONY : src/tokenizer/CMakeFiles/tokenizer.dir/clean
+src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean:
+	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean
+.PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean
+
+#=============================================================================
+# Target rules for target src/lib/embedder/CMakeFiles/embedder.dir
+
+# All Build rule for target.
+src/lib/embedder/CMakeFiles/embedder.dir/all:
+	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/depend
+	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Built target embedder"
+.PHONY : src/lib/embedder/CMakeFiles/embedder.dir/all
+
+# Build rule for subdir invocation for target.
+src/lib/embedder/CMakeFiles/embedder.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/embedder/CMakeFiles/embedder.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
+.PHONY : src/lib/embedder/CMakeFiles/embedder.dir/rule
+
+# Convenience name for target.
+embedder: src/lib/embedder/CMakeFiles/embedder.dir/rule
+.PHONY : embedder
+
+# codegen rule for target.
+src/lib/embedder/CMakeFiles/embedder.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target embedder"
+.PHONY : src/lib/embedder/CMakeFiles/embedder.dir/codegen
+
+# clean rule for target.
+src/lib/embedder/CMakeFiles/embedder.dir/clean:
+	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/clean
+.PHONY : src/lib/embedder/CMakeFiles/embedder.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

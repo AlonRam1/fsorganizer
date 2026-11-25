@@ -146,8 +146,21 @@ tokenizer: cmake_check_build_system
 
 # fast build rule for target.
 tokenizer/fast:
-	$(MAKE) $(MAKESILENT) -f src/tokenizer/CMakeFiles/tokenizer.dir/build.make src/tokenizer/CMakeFiles/tokenizer.dir/build
+	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/build
 .PHONY : tokenizer/fast
+
+#=============================================================================
+# Target rules for targets named embedder
+
+# Build rule for target.
+embedder: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 embedder
+.PHONY : embedder
+
+# fast build rule for target.
+embedder/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
+.PHONY : embedder/fast
 
 # Help Target
 help:
@@ -159,6 +172,7 @@ help:
 	@echo "... package"
 	@echo "... package_source"
 	@echo "... rebuild_cache"
+	@echo "... embedder"
 	@echo "... tokenizer"
 .PHONY : help
 

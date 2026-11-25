@@ -11,7 +11,8 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.3.0/CMakeCCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeSystem.cmake"
-  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/tokenizer/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
   "/usr/lib64/cmake/ggml/ggml-config.cmake"
   "/usr/lib64/cmake/llama/llama-config.cmake"
   "/usr/share/cmake/Modules/CMakeCInformation.cmake"
@@ -61,10 +62,12 @@ set(CMAKE_MAKEFILE_OUTPUTS
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/CMakeDirectoryInformation.cmake"
-  "src/tokenizer/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/tokenizer/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/embedder/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
-  "src/tokenizer/CMakeFiles/tokenizer.dir/DependInfo.cmake"
+  "src/lib/tokenizer/CMakeFiles/tokenizer.dir/DependInfo.cmake"
+  "src/lib/embedder/CMakeFiles/embedder.dir/DependInfo.cmake"
   )

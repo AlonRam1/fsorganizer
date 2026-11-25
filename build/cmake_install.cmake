@@ -44,7 +44,12 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/tokenizer/cmake_install.cmake")
+  include("/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/tokenizer/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
