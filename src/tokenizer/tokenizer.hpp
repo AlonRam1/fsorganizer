@@ -13,3 +13,7 @@ std::vector<std::vector<llama_token>> tokenize_batch(
 	const llama_vocab* vocab, 
 	const std::vector<std::string>& text
 );
+
+llama_batch create_llama_batch(
+    const std::vector<std::vector<llama_token>>& token_sequences
+);

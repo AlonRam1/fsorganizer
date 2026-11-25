@@ -57,3 +57,65 @@ std::vector<std::vector<llama_token>> tokenize_batch(
 	}
 	return tokens;
 }
+
+
+llama_batch create_llama_batch(
+    const std::vector<std::vector<llama_token>>& token_sequences
+) {
+    int32_t total_tokens = 0;
+
+	if (token_sequences.empty())
+	{
+    throw std::invalid_argument("Cannot create a batch with no sequences");
+	}
+
+	//loop through the given token vector and add up the size of all sequences (filenames)
+    for (const std::vector<llama_token>& sequence : token_sequences)
+	{
+        total_tokens += static_cast<int32_t>(sequence.size());
+    }
+
+	//create llama batch object with the measured size of the total tokens
+	//in constructor:
+	//embd = 0 since we are passing token IDs and not floating point embedding vectors
+	//n_seq_max = 1 since each token ID belongs to exactly 1 sequence ID
+    llama_batch batch = llama_batch_init(total_tokens, 0, 1); 
+
+	//handle constructor error (token ID vector has failed to initialize) 
+    if (total_tokens > 0 && batch.token == nullptr)
+	{
+        throw std::runtime_error("Failed to allocate llama batch");
+    }
+
+	//copy tokens into created llama batch
+    int32_t token_index = 0;
+
+	//outer loop loops through all sequences in the given sequence vector
+	//inner loop loops through each sequence and copies the tokens inside it into the batch (alongside required metadata)
+    for (size_t sequence_index = 0; 
+         sequence_index < token_sequences.size();
+         sequence_index++)
+	{
+
+        const std::vector<llama_token>& sequence =
+            token_sequences[sequence_index];
+
+        for (size_t position = 0; position < sequence.size(); position++)
+		{
+            batch.token[token_index] = sequence[position]; 
+            batch.pos[token_index] = static_cast<llama_pos>(position);
+
+            batch.n_seq_id[token_index] = 1;
+            batch.seq_id[token_index][0] =
+                static_cast<llama_seq_id>(sequence_index);
+
+            batch.logits[token_index] = 1; //batch.logits[index] controls whether the token at index is an output token
+
+            token_index++;
+        }
+    }
+
+    batch.n_tokens = total_tokens;
+
+    return batch;
+}
