@@ -66,24 +66,28 @@ CMAKE_BINARY_DIR = /home/big_poppa/Desktop/personal-projects/fsorganizer/build
 all: src/lib/tokenizer/all
 all: src/lib/embedder/all
 all: src/lib/clusterer/all
+all: src/lib/namer/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: src/lib/tokenizer/codegen
 codegen: src/lib/embedder/codegen
 codegen: src/lib/clusterer/codegen
+codegen: src/lib/namer/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
 preinstall: src/lib/tokenizer/preinstall
 preinstall: src/lib/embedder/preinstall
 preinstall: src/lib/clusterer/preinstall
+preinstall: src/lib/namer/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: src/lib/tokenizer/clean
 clean: src/lib/embedder/clean
 clean: src/lib/clusterer/clean
+clean: src/lib/namer/clean
 .PHONY : clean
 
 #=============================================================================
@@ -125,6 +129,25 @@ src/lib/embedder/clean: src/lib/embedder/CMakeFiles/embedder.dir/clean
 .PHONY : src/lib/embedder/clean
 
 #=============================================================================
+# Directory level rules for directory src/lib/namer
+
+# Recursive "all" directory target.
+src/lib/namer/all: src/lib/namer/CMakeFiles/namer.dir/all
+.PHONY : src/lib/namer/all
+
+# Recursive "codegen" directory target.
+src/lib/namer/codegen: src/lib/namer/CMakeFiles/namer.dir/codegen
+.PHONY : src/lib/namer/codegen
+
+# Recursive "preinstall" directory target.
+src/lib/namer/preinstall:
+.PHONY : src/lib/namer/preinstall
+
+# Recursive "clean" directory target.
+src/lib/namer/clean: src/lib/namer/CMakeFiles/namer.dir/clean
+.PHONY : src/lib/namer/clean
+
+#=============================================================================
 # Directory level rules for directory src/lib/tokenizer
 
 # Recursive "all" directory target.
@@ -150,7 +173,7 @@ src/lib/tokenizer/clean: src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Built target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -167,7 +190,7 @@ tokenizer: src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule
 # codegen rule for target.
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Finished codegen for target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
 
 # clean rule for target.
@@ -238,6 +261,38 @@ src/lib/clusterer/CMakeFiles/clusterer.dir/codegen:
 src/lib/clusterer/CMakeFiles/clusterer.dir/clean:
 	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/clean
 .PHONY : src/lib/clusterer/CMakeFiles/clusterer.dir/clean
+
+#=============================================================================
+# Target rules for target src/lib/namer/CMakeFiles/namer.dir
+
+# All Build rule for target.
+src/lib/namer/CMakeFiles/namer.dir/all:
+	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/depend
+	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target namer"
+.PHONY : src/lib/namer/CMakeFiles/namer.dir/all
+
+# Build rule for subdir invocation for target.
+src/lib/namer/CMakeFiles/namer.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/namer/CMakeFiles/namer.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
+.PHONY : src/lib/namer/CMakeFiles/namer.dir/rule
+
+# Convenience name for target.
+namer: src/lib/namer/CMakeFiles/namer.dir/rule
+.PHONY : namer
+
+# codegen rule for target.
+src/lib/namer/CMakeFiles/namer.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target namer"
+.PHONY : src/lib/namer/CMakeFiles/namer.dir/codegen
+
+# clean rule for target.
+src/lib/namer/CMakeFiles/namer.dir/clean:
+	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/clean
+.PHONY : src/lib/namer/CMakeFiles/namer.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

@@ -9,5 +9,7 @@ include_directories(${CMAKE_SOURCE_DIR}/include)
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/tokenizer)
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/embedder)
 add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/clusterer)
+add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/namer)
+
 
 

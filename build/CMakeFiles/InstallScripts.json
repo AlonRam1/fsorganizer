@@ -4,7 +4,8 @@
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/tokenizer/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder/cmake_install.cmake",
-		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/cmake_install.cmake"
+		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/cmake_install.cmake",
+		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/namer/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

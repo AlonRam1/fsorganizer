@@ -453,6 +453,15 @@ msgpack-cxx_IS_TOP_LEVEL:STATIC=OFF
 //Value Computed by CMake
 msgpack-cxx_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/third_party/tokenizers-cpp/msgpack
 
+//Value Computed by CMake
+namer_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/namer
+
+//Value Computed by CMake
+namer_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+namer_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/namer
+
 //The directory containing a CMake configuration file for onnxruntime.
 onnxruntime_DIR:PATH=/usr/lib64/cmake/onnxruntime
 
@@ -626,7 +635,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=4
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=5
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

@@ -13,6 +13,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.3.0/CMakeSystem.cmake"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/clusterer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/namer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
   "/usr/lib64/cmake/ggml/ggml-config.cmake"
   "/usr/lib64/cmake/llama/llama-config.cmake"
@@ -70,6 +71,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "src/lib/tokenizer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/embedder/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/clusterer/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/namer/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
@@ -77,4 +79,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/lib/tokenizer/CMakeFiles/tokenizer.dir/DependInfo.cmake"
   "src/lib/embedder/CMakeFiles/embedder.dir/DependInfo.cmake"
   "src/lib/clusterer/CMakeFiles/clusterer.dir/DependInfo.cmake"
+  "src/lib/namer/CMakeFiles/namer.dir/DependInfo.cmake"
   )

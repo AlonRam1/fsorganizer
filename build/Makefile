@@ -175,6 +175,19 @@ clusterer/fast:
 	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/build
 .PHONY : clusterer/fast
 
+#=============================================================================
+# Target rules for targets named namer
+
+# Build rule for target.
+namer: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 namer
+.PHONY : namer
+
+# fast build rule for target.
+namer/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/build
+.PHONY : namer/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -187,6 +200,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... clusterer"
 	@echo "... embedder"
+	@echo "... namer"
 	@echo "... tokenizer"
 .PHONY : help
 
