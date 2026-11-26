@@ -65,22 +65,45 @@ CMAKE_BINARY_DIR = /home/big_poppa/Desktop/personal-projects/fsorganizer/build
 # The main recursive "all" target.
 all: src/lib/tokenizer/all
 all: src/lib/embedder/all
+all: src/lib/clusterer/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: src/lib/tokenizer/codegen
 codegen: src/lib/embedder/codegen
+codegen: src/lib/clusterer/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
 preinstall: src/lib/tokenizer/preinstall
 preinstall: src/lib/embedder/preinstall
+preinstall: src/lib/clusterer/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: src/lib/tokenizer/clean
 clean: src/lib/embedder/clean
+clean: src/lib/clusterer/clean
 .PHONY : clean
+
+#=============================================================================
+# Directory level rules for directory src/lib/clusterer
+
+# Recursive "all" directory target.
+src/lib/clusterer/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
+.PHONY : src/lib/clusterer/all
+
+# Recursive "codegen" directory target.
+src/lib/clusterer/codegen: src/lib/clusterer/CMakeFiles/clusterer.dir/codegen
+.PHONY : src/lib/clusterer/codegen
+
+# Recursive "preinstall" directory target.
+src/lib/clusterer/preinstall:
+.PHONY : src/lib/clusterer/preinstall
+
+# Recursive "clean" directory target.
+src/lib/clusterer/clean: src/lib/clusterer/CMakeFiles/clusterer.dir/clean
+.PHONY : src/lib/clusterer/clean
 
 #=============================================================================
 # Directory level rules for directory src/lib/embedder
@@ -127,7 +150,7 @@ src/lib/tokenizer/clean: src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -144,7 +167,7 @@ tokenizer: src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule
 # codegen rule for target.
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
 
 # clean rule for target.
@@ -156,15 +179,15 @@ src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean:
 # Target rules for target src/lib/embedder/CMakeFiles/embedder.dir
 
 # All Build rule for target.
-src/lib/embedder/CMakeFiles/embedder.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
+src/lib/embedder/CMakeFiles/embedder.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Built target embedder"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target embedder"
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/all
 
 # Build rule for subdir invocation for target.
 src/lib/embedder/CMakeFiles/embedder.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/embedder/CMakeFiles/embedder.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/rule
@@ -176,13 +199,45 @@ embedder: src/lib/embedder/CMakeFiles/embedder.dir/rule
 # codegen rule for target.
 src/lib/embedder/CMakeFiles/embedder.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target embedder"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target embedder"
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/codegen
 
 # clean rule for target.
 src/lib/embedder/CMakeFiles/embedder.dir/clean:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/clean
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/clean
+
+#=============================================================================
+# Target rules for target src/lib/clusterer/CMakeFiles/clusterer.dir
+
+# All Build rule for target.
+src/lib/clusterer/CMakeFiles/clusterer.dir/all:
+	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/depend
+	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Built target clusterer"
+.PHONY : src/lib/clusterer/CMakeFiles/clusterer.dir/all
+
+# Build rule for subdir invocation for target.
+src/lib/clusterer/CMakeFiles/clusterer.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/clusterer/CMakeFiles/clusterer.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
+.PHONY : src/lib/clusterer/CMakeFiles/clusterer.dir/rule
+
+# Convenience name for target.
+clusterer: src/lib/clusterer/CMakeFiles/clusterer.dir/rule
+.PHONY : clusterer
+
+# codegen rule for target.
+src/lib/clusterer/CMakeFiles/clusterer.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=1,2 "Finished codegen for target clusterer"
+.PHONY : src/lib/clusterer/CMakeFiles/clusterer.dir/codegen
+
+# clean rule for target.
+src/lib/clusterer/CMakeFiles/clusterer.dir/clean:
+	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/clean
+.PHONY : src/lib/clusterer/CMakeFiles/clusterer.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

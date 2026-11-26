@@ -14,6 +14,9 @@
 # EXTERNAL cache entries
 ########################
 
+//The directory containing a CMake configuration file for Armadillo.
+Armadillo_DIR:PATH=/usr/share/Armadillo/CMake
+
 //Path to a program.
 CMAKE_ADDR2LINE:FILEPATH=/usr/bin/addr2line
 
@@ -400,6 +403,15 @@ SPM_USE_BUILTIN_PROTOBUF:BOOL=ON
 SPM_USE_EXTERNAL_ABSL:BOOL=OFF
 
 //Value Computed by CMake
+clusterer_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer
+
+//Value Computed by CMake
+clusterer_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+clusterer_SOURCE_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/clusterer
+
+//Value Computed by CMake
 embedder_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder
 
 //Value Computed by CMake
@@ -425,6 +437,12 @@ llama_DIR:PATH=/usr/lib64/cmake/llama
 
 //Path to a library.
 llama_LIBRARY:FILEPATH=/usr/lib64/libllama.so
+
+//The directory containing a CMake configuration file for mlpack-devel.
+mlpack-devel_DIR:PATH=mlpack-devel_DIR-NOTFOUND
+
+//The directory containing a CMake configuration file for mlpack.
+mlpack_DIR:PATH=mlpack_DIR-NOTFOUND
 
 //Value Computed by CMake
 msgpack-cxx_BINARY_DIR:STATIC=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/third_party/tokenizers-cpp/msgpack
@@ -608,7 +626,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=3
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=4
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

@@ -2189,3 +2189,634 @@ events:
         - "/usr/pkg"
         - "/opt"
 ...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:5 (find_package)"
+    name: "mlpack"
+    configs:
+      -
+        filename: "mlpack.cps"
+        kind: "cps"
+      -
+        filename: "mlpackConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "mlpack-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "mlpack"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/mlpackConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/mlpack-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/lib64/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/lib/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/share/cps/mlpack.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/home/big_poppa/.local/bin"
+        - "/home/big_poppa/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:5 (find_package)"
+    name: "mlpack-devel"
+    configs:
+      -
+        filename: "mlpack-devel.cps"
+        kind: "cps"
+      -
+        filename: "mlpack-develConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "mlpack-devel-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "mlpack-devel"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/mlpack-develConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/mlpack-devel-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/lib64/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/lib/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/share/cps/mlpack-devel.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/home/big_poppa/.local/bin"
+        - "/home/big_poppa/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "CMakeLists.txt:5 (find_package)"
+    name: "Armadillo"
+    configs:
+      -
+        filename: "Armadillo.cps"
+        kind: "cps"
+      -
+        filename: "armadillo.cps"
+        kind: "cps"
+      -
+        filename: "ArmadilloConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "armadillo-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "required_explicit"
+      quiet: false
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "Armadillo"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib64/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib64/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/lib/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/share/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/pkgRedirects/share/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib64/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib64/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/lib/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/share/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/.local/share/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib64/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib64/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/lib/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/share/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/big_poppa/share/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib64/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib64/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/Armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/armadillo.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/Armadillo/ArmadilloConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/share/Armadillo/armadillo-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/share/Armadillo/CMake/ArmadilloConfig.cmake"
+      mode: "config"
+      version: "12.8.1"
+    search_context:
+      ENV{PATH}:
+        - "/home/big_poppa/.local/bin"
+        - "/home/big_poppa/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...

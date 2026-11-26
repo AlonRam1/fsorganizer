@@ -12,3 +12,8 @@
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder/CMakeFiles/package_source.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/embedder/CMakeFiles/rebuild_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/CMakeFiles/clusterer.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/CMakeFiles/package.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/CMakeFiles/package_source.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/CMakeFiles/edit_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/clusterer/CMakeFiles/rebuild_cache.dir

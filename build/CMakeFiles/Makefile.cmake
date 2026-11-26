@@ -11,10 +11,15 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.3.0/CMakeCCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeSystem.cmake"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/clusterer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
   "/usr/lib64/cmake/ggml/ggml-config.cmake"
   "/usr/lib64/cmake/llama/llama-config.cmake"
+  "/usr/share/Armadillo/CMake/ArmadilloConfig.cmake"
+  "/usr/share/Armadillo/CMake/ArmadilloConfigVersion.cmake"
+  "/usr/share/Armadillo/CMake/ArmadilloLibraryDepends-noconfig.cmake"
+  "/usr/share/Armadillo/CMake/ArmadilloLibraryDepends.cmake"
   "/usr/share/cmake/Modules/CMakeCInformation.cmake"
   "/usr/share/cmake/Modules/CMakeCXXInformation.cmake"
   "/usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake"
@@ -64,10 +69,12 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/tokenizer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/embedder/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/clusterer/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "src/lib/tokenizer/CMakeFiles/tokenizer.dir/DependInfo.cmake"
   "src/lib/embedder/CMakeFiles/embedder.dir/DependInfo.cmake"
+  "src/lib/clusterer/CMakeFiles/clusterer.dir/DependInfo.cmake"
   )

@@ -162,6 +162,19 @@ embedder/fast:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
 .PHONY : embedder/fast
 
+#=============================================================================
+# Target rules for targets named clusterer
+
+# Build rule for target.
+clusterer: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clusterer
+.PHONY : clusterer
+
+# fast build rule for target.
+clusterer/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/clusterer/CMakeFiles/clusterer.dir/build.make src/lib/clusterer/CMakeFiles/clusterer.dir/build
+.PHONY : clusterer/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -172,6 +185,7 @@ help:
 	@echo "... package"
 	@echo "... package_source"
 	@echo "... rebuild_cache"
+	@echo "... clusterer"
 	@echo "... embedder"
 	@echo "... tokenizer"
 .PHONY : help
