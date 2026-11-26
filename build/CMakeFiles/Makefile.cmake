@@ -15,6 +15,11 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/namer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/test/CMakeLists.txt"
+  "/usr/lib64/cmake/GTest/GTestConfig.cmake"
+  "/usr/lib64/cmake/GTest/GTestConfigVersion.cmake"
+  "/usr/lib64/cmake/GTest/GTestTargets-noconfig.cmake"
+  "/usr/lib64/cmake/GTest/GTestTargets.cmake"
   "/usr/lib64/cmake/ggml/ggml-config.cmake"
   "/usr/lib64/cmake/llama/llama-config.cmake"
   "/usr/share/Armadillo/CMake/ArmadilloConfig.cmake"
@@ -37,9 +42,11 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake/Modules/Compiler/GNU-C.cmake"
   "/usr/share/cmake/Modules/Compiler/GNU-CXX.cmake"
   "/usr/share/cmake/Modules/Compiler/GNU.cmake"
+  "/usr/share/cmake/Modules/FindGTest.cmake"
   "/usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake"
   "/usr/share/cmake/Modules/FindPackageMessage.cmake"
   "/usr/share/cmake/Modules/FindThreads.cmake"
+  "/usr/share/cmake/Modules/GoogleTest.cmake"
   "/usr/share/cmake/Modules/Internal/CMakeCLinkerInformation.cmake"
   "/usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake"
   "/usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake"
@@ -72,6 +79,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "src/lib/embedder/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/clusterer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/namer/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "test/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
@@ -80,4 +88,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/lib/embedder/CMakeFiles/embedder.dir/DependInfo.cmake"
   "src/lib/clusterer/CMakeFiles/clusterer.dir/DependInfo.cmake"
   "src/lib/namer/CMakeFiles/namer.dir/DependInfo.cmake"
+  "test/CMakeFiles/pipeline_integration_test.dir/DependInfo.cmake"
   )

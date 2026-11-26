@@ -85,6 +85,16 @@ package_source:
 package_source/fast: package_source
 .PHONY : package_source/fast
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
+	/usr/bin/ctest $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
@@ -188,6 +198,19 @@ namer/fast:
 	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/build
 .PHONY : namer/fast
 
+#=============================================================================
+# Target rules for targets named pipeline_integration_test
+
+# Build rule for target.
+pipeline_integration_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 pipeline_integration_test
+.PHONY : pipeline_integration_test
+
+# fast build rule for target.
+pipeline_integration_test/fast:
+	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/build
+.PHONY : pipeline_integration_test/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -198,9 +221,11 @@ help:
 	@echo "... package"
 	@echo "... package_source"
 	@echo "... rebuild_cache"
+	@echo "... test"
 	@echo "... clusterer"
 	@echo "... embedder"
 	@echo "... namer"
+	@echo "... pipeline_integration_test"
 	@echo "... tokenizer"
 .PHONY : help
 

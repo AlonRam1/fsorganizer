@@ -3,13 +3,17 @@ project(fsorganizer)
 
 find_package(llama CONFIG REQUIRED)
 find_package(Armadillo CONFIG REQUIRED)
+find_package(GTest REQUIRED)
+
+enable_testing()
 
 include_directories(${CMAKE_SOURCE_DIR}/include)
 
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/tokenizer)
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/embedder)
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/clusterer)
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/namer)
+add_subdirectory(src/lib/tokenizer)
+add_subdirectory(src/lib/embedder)
+add_subdirectory(src/lib/clusterer)
+add_subdirectory(src/lib/namer)
+add_subdirectory(test)
 
 
 

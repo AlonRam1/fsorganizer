@@ -16,6 +16,7 @@ embedder* create_embedder(const std::string& model_path)
     }
 
     llama_context_params context_params = llama_context_default_params();
+	context_params.n_seq_max = 16; //change context parameters to support multiple sequences per batch (for embedding multiple sequences per transformer run)
 
     context_params.embeddings = true; //this flag controls whether the model outputs the embeddings, or pipes the output to a word-prediction mechanism (provided by llama)
     context_params.pooling_type = LLAMA_POOLING_TYPE_CLS; 

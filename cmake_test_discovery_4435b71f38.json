@@ -1,0 +1,17 @@
+{
+  "tests": 1,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "PipelineIntegrationTest",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "FilenamesAreClusteredAndNamed",
+          "file": "\/home\/big_poppa\/Desktop\/personal-projects\/fsorganizer\/test\/pipeline_integration_test.cpp",
+          "line": 15
+        }
+      ]
+    }
+  ]
+}
