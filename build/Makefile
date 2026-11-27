@@ -199,6 +199,32 @@ namer/fast:
 .PHONY : namer/fast
 
 #=============================================================================
+# Target rules for targets named dataset
+
+# Build rule for target.
+dataset: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 dataset
+.PHONY : dataset
+
+# fast build rule for target.
+dataset/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/dataset/CMakeFiles/dataset.dir/build.make src/lib/dataset/CMakeFiles/dataset.dir/build
+.PHONY : dataset/fast
+
+#=============================================================================
+# Target rules for targets named tuning
+
+# Build rule for target.
+tuning: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tuning
+.PHONY : tuning
+
+# fast build rule for target.
+tuning/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/tuning/CMakeFiles/tuning.dir/build.make src/lib/tuning/CMakeFiles/tuning.dir/build
+.PHONY : tuning/fast
+
+#=============================================================================
 # Target rules for targets named pipeline_integration_test
 
 # Build rule for target.
@@ -223,10 +249,12 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... clusterer"
+	@echo "... dataset"
 	@echo "... embedder"
 	@echo "... namer"
 	@echo "... pipeline_integration_test"
 	@echo "... tokenizer"
+	@echo "... tuning"
 .PHONY : help
 
 

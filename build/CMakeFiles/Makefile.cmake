@@ -12,9 +12,11 @@ set(CMAKE_MAKEFILE_DEPENDS
   "CMakeFiles/4.3.0/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.3.0/CMakeSystem.cmake"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/clusterer/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/dataset/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/namer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tuning/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/test/CMakeLists.txt"
   "/usr/lib64/cmake/GTest/GTestConfig.cmake"
   "/usr/lib64/cmake/GTest/GTestConfigVersion.cmake"
@@ -79,6 +81,8 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "src/lib/embedder/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/clusterer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/namer/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/dataset/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/tuning/CMakeFiles/CMakeDirectoryInformation.cmake"
   "test/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
@@ -88,5 +92,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/lib/embedder/CMakeFiles/embedder.dir/DependInfo.cmake"
   "src/lib/clusterer/CMakeFiles/clusterer.dir/DependInfo.cmake"
   "src/lib/namer/CMakeFiles/namer.dir/DependInfo.cmake"
+  "src/lib/dataset/CMakeFiles/dataset.dir/DependInfo.cmake"
+  "src/lib/tuning/CMakeFiles/tuning.dir/DependInfo.cmake"
   "test/CMakeFiles/pipeline_integration_test.dir/DependInfo.cmake"
   )

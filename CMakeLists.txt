@@ -13,6 +13,8 @@ add_subdirectory(src/lib/tokenizer)
 add_subdirectory(src/lib/embedder)
 add_subdirectory(src/lib/clusterer)
 add_subdirectory(src/lib/namer)
+add_subdirectory(src/lib/dataset)
+add_subdirectory(src/lib/tuning)
 add_subdirectory(test)
 
 
