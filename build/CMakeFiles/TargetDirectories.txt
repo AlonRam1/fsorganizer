@@ -46,12 +46,14 @@
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/organizer/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/organizer/CMakeFiles/rebuild_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clusterer_tuning.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clustering_accuracy.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/package.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/package_source.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/test.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/rebuild_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/CMakeFiles/pipeline_integration_test.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/CMakeFiles/clustering_test.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/CMakeFiles/package.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/CMakeFiles/package_source.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/CMakeFiles/test.dir

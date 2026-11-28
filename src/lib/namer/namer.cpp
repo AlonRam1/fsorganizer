@@ -33,11 +33,15 @@ std::vector<named_cluster> name_clusters(
         );
     }
 
-    const std::vector<naming_rule> rules = {
+        const std::vector<naming_rule> rules = {
         {"Finance", {"invoice", "receipt", "tax", "budget", "financial"}},
         {"Photos", {"photo", "vacation", "holiday", "beach", "image"}},
         {"Programming", {"code", "source", "compiler", "debug", "programming"}},
-        {"Documents", {"report", "document", "notes", "letter", "summary"}}
+        {"Documents", {"report", "document", "notes", "letter", "summary"}},
+        {"Media", {"video", "audio", "music", "podcast", "movie", "media"}},
+        {"Work", {"meeting", "project", "presentation", "schedule", "work"}},
+        {"Archives", {"archive", "backup", "snapshot", "bundle", "compressed"}},
+        {"Uncategorized", {}}
     };
 
     const size_t noise_label = std::numeric_limits<size_t>::max();

@@ -82,8 +82,8 @@ TEST(PipelineIntegrationTest, FilenamesAreClusteredAndNamed)
 	}  
 
 	//cluster the embeddings
-    const double epsilon = 7;
-    const std::size_t min_size = 2;
+    const double epsilon = 6.3;
+    const std::size_t min_size = 4;
 
     const std::vector<std::size_t> cluster_labels =
         cluster_embeddings(embeddings, epsilon, min_size);

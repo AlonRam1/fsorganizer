@@ -4,6 +4,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <sstream>
 #include <vector>
 
 
@@ -141,4 +142,5 @@ ExampleDataset load_dataset(
 
     return dataset;
 }
+
 

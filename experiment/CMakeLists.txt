@@ -1,3 +1,6 @@
-add_executable(clusterer_tuning ${CMAKE_CURRENT_SOURCE_DIR}/clusterer_tuning.cpp)
+add_executable(clusterer_tuning clusterer_tuning.cpp)
+add_executable(clustering_accuracy clustering_accuracy.cpp) 
 
 target_link_libraries(clusterer_tuning PRIVATE organizer tuning dataset)
+target_link_libraries(clustering_accuracy PRIVATE organizer dataset)
+
