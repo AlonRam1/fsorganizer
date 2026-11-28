@@ -67,7 +67,7 @@ OrganizationResult Organizer::organize(
     for (std::size_t i = 0; i < filenames.size(); i++)
     {
         const std::size_t cluster_id = cluster_labels[i];
-        std::string folder_name = "Uncategorized";
+        std::string folder_name;
 
         for (const named_cluster& cluster : named_clusters)
         {
@@ -108,7 +108,7 @@ OrganizationResult Organizer::organize_embeddings(
     for (std::size_t i = 0; i < filenames.size(); i++)
     {
         const std::size_t cluster_id = cluster_labels[i];
-        std::string folder_name = "Uncategorized";
+        std::string folder_name;
 
         for (const named_cluster& cluster : named_clusters)
         {

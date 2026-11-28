@@ -41,7 +41,6 @@ std::vector<named_cluster> name_clusters(
         {"Media", {"video", "audio", "music", "podcast", "movie", "media"}},
         {"Work", {"meeting", "project", "presentation", "schedule", "work"}},
         {"Archives", {"archive", "backup", "snapshot", "bundle", "compressed"}},
-        {"Uncategorized", {}}
     };
 
     const size_t noise_label = std::numeric_limits<size_t>::max();
@@ -65,7 +64,7 @@ std::vector<named_cluster> name_clusters(
 
     for (const auto& cluster : cluster_filenames) {
         int highest_score = 0;
-        std::string best_name = "Uncategorized";
+        std::string best_name;
 
         for (const naming_rule& rule : rules) {
             int score = 0;
