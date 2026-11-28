@@ -56,7 +56,7 @@ std::vector<std::vector<float>> generate_embeddings(
     llama_batch& batch,
     size_t sequence_count
 ) {
-    int result = llama_decode(instance->context, batch); //run the batch through the model
+    int result = llama_encode(instance->context, batch); //run the batch through the model
 
     if (result != 0) {
     	throw std::runtime_error(

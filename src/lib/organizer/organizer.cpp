@@ -23,15 +23,35 @@ OrganizationResult Organizer::organize_filenames(
         tokenize_batch(vocab, filenames);
 
     //generate embeddings
-    llama_batch batch = create_llama_batch(token_sequences);
+ 	std::vector<std::vector<float>> embeddings;
 
-    const std::vector<std::vector<float>> embeddings =
-        generate_embeddings(
-            emb,
-            batch,
-            token_sequences.size()
-        );
-    llama_batch_free(batch);    
+    for (std::size_t i = 0; i < token_sequences.size(); i += 16)
+    {
+      	std::vector<std::vector<llama_token>> batch_sequences;
+
+      	for (std::size_t j = i;
+         	j < i + 16 && j < token_sequences.size();
+            j++)
+      	{
+           batch_sequences.push_back(token_sequences[j]);
+      	}
+
+      	llama_batch batch = create_llama_batch(batch_sequences);
+
+ 	  	const std::vector<std::vector<float>> batch_embeddings =
+   	  	generate_embeddings(
+      		emb,
+        	batch,
+      		batch_sequences.size()
+    	);
+
+    	llama_batch_free(batch);
+
+    	for (const std::vector<float>& embedding : batch_embeddings)
+    	{
+    		embeddings.push_back(embedding);
+    	}
+   	}   
 
     //cluster embeddings
     const std::vector<std::size_t> cluster_labels =
