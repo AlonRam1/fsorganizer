@@ -31,8 +31,20 @@ class Organizer
 	public:
 		Organizer(const std::string& model_path = "models/bge-small-en-v1.5-q4_k_m.gguf");
 
-		OrganizationResult organize_filenames(
+		OrganizationResult organize(
 			const std::vector<std::string>& filenames,
 			OrganizerConfig config = OrganizerConfig()
 			);
+
+		OrganizationResult organize_embeddings(
+				 	std::vector<std::vector<float>> embeddings,
+					const std::vector<std::string>& filenames,
+					OrganizerConfig config
+		);
+
+		std::vector<std::vector<float>> organize_filenames(
+				const std::vector<std::string>& filenames
+				);
+
+
 };

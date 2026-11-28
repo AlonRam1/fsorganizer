@@ -1,4 +1,3 @@
-
 #include "tuning.hpp"
 
 #include <iostream>
@@ -27,6 +26,10 @@ std::vector<SweepResult> run_parameter_sweep(
     const std::size_t noise_label =
         std::numeric_limits<std::size_t>::max();
 
+	//generate embeddings once (to avoid bottleneck)
+	const std::vector<std::vector<float>> embeddings =
+                organizer.organize_filenames(filenames); 
+
 	//run hyperparameter sweeping
     for (std::size_t epsilon_index = 0;
          epsilon_index < epsilon_values.size();
@@ -40,8 +43,9 @@ std::vector<SweepResult> run_parameter_sweep(
         {
 
 			//for every combination of epsilon and min_size:
-			//1. run the ML pipeline
+			//1. cluster the embeddings
 			//2. construct a SweepResult object and push it into the results vector
+			//
             const std::size_t min_size =
                 min_size_values[min_size_index];
 
@@ -49,9 +53,9 @@ std::vector<SweepResult> run_parameter_sweep(
             config.epsilon = epsilon;
             config.min_size = min_size;
 
-            const OrganizationResult organization =
-                organizer.organize_filenames(filenames, config);
 
+			OrganizationResult organization = organizer.organize_embeddings(embeddings, filenames, config);
+            
             if (organization.assignments.size() != filenames.size())
             {
                 throw std::runtime_error(
