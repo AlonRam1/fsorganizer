@@ -1,3 +1,4 @@
+
 #include "tuning.hpp"
 
 #include <iostream>
@@ -11,13 +12,12 @@ std::vector<SweepResult> run_parameter_sweep(
     const std::vector<std::string>& filenames
 )
 {
-    const std::vector<double> epsilon_values = {
-    6.0, 6.1, 6.2, 6.3, 6.4,
-    6.5, 6.6, 6.7, 6.8, 6.9,
-    7.0, 7.1, 7.2, 7.3, 7.4,
-    7.5, 7.6, 7.7, 7.8, 7.9,
-    8.0
-	};
+    std::vector<double> epsilon_values;
+
+	float min_epsilon = 0.6, max_epsilon = 1.0, increment = 0.01;
+    for (float i = min_epsilon; i <= max_epsilon; i+= increment) {
+        epsilon_values.push_back(i);
+    }
 
     const std::vector<std::size_t> min_size_values = {
         2, 3, 4
@@ -25,15 +25,14 @@ std::vector<SweepResult> run_parameter_sweep(
 
     std::vector<SweepResult> results;
 
-
     const std::size_t noise_label =
         std::numeric_limits<std::size_t>::max();
 
-	//generate embeddings once (to avoid bottleneck)
-	const std::vector<std::vector<float>> embeddings =
-                organizer.organize_filenames(filenames); 
+    //generate embeddings once (to avoid bottleneck)
+    const std::vector<std::vector<float>> embeddings =
+        organizer.organize_filenames(filenames);
 
-	//run hyperparameter sweeping
+    //run hyperparameter sweep
     for (std::size_t epsilon_index = 0;
          epsilon_index < epsilon_values.size();
          epsilon_index++)
@@ -44,11 +43,6 @@ std::vector<SweepResult> run_parameter_sweep(
              min_size_index < min_size_values.size();
              min_size_index++)
         {
-
-			//for every combination of epsilon and min_size:
-			//1. cluster the embeddings
-			//2. construct a SweepResult object and push it into the results vector
-			//
             const std::size_t min_size =
                 min_size_values[min_size_index];
 
@@ -56,9 +50,11 @@ std::vector<SweepResult> run_parameter_sweep(
             config.epsilon = epsilon;
             config.min_size = min_size;
 
+            OrganizationResult organization =
+                organizer.organize_embeddings(
+                    embeddings, filenames, config
+                );
 
-			OrganizationResult organization = organizer.organize_embeddings(embeddings, filenames, config);
-            
             if (organization.assignments.size() != filenames.size())
             {
                 throw std::runtime_error(

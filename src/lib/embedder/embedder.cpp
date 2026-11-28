@@ -1,6 +1,7 @@
 #include "embedder.hpp"
 #include <stdexcept>
 #include <string>
+#include <cmath>
 
 embedder* create_embedder(const std::string& model_path)
 {
@@ -16,10 +17,10 @@ embedder* create_embedder(const std::string& model_path)
     }
 
     llama_context_params context_params = llama_context_default_params();
-	context_params.n_seq_max = 16; //change context parameters to support multiple sequences per batch (for embedding multiple sequences per transformer run)
+    context_params.n_seq_max = 16;
 
-    context_params.embeddings = true; //this flag controls whether the model outputs the embeddings, or pipes the output to a word-prediction mechanism (provided by llama)
-    context_params.pooling_type = LLAMA_POOLING_TYPE_CLS; 
+    context_params.embeddings = true;
+    context_params.pooling_type = LLAMA_POOLING_TYPE_CLS;
 
     llama_context* context = llama_init_from_model(
         model,
@@ -50,30 +51,29 @@ void free_embedder(embedder* instance)
     delete instance;
 }
 
-
 std::vector<std::vector<float>> generate_embeddings(
     embedder* instance,
     llama_batch& batch,
     size_t sequence_count
 ) {
-    int result = llama_encode(instance->context, batch); //run the batch through the model
+    int result = llama_encode(instance->context, batch);
 
     if (result != 0) {
-    	throw std::runtime_error(
-        	"Failed to encode token batch. Error code: "
-        	+ std::to_string(result)
-    	);
-	}
+        throw std::runtime_error(
+            "Failed to encode token batch. Error code: "
+            + std::to_string(result)
+        );
+    }
+
     std::vector<std::vector<float>> embeddings;
 
-	//loop through all sequences, get their respective embeddings, and push them into the returned embeddings vector
     for (size_t sequence_index = 0;
          sequence_index < sequence_count;
          sequence_index++) {
 
-        float* embedding = llama_get_embeddings_seq( //llama_get_embeddigns_seq() return a pointer to the first item in a float array
+        float* embedding = llama_get_embeddings_seq(
             instance->context,
-            static_cast<llama_seq_id>(sequence_index) 
+            static_cast<llama_seq_id>(sequence_index)
         );
 
         if (embedding == nullptr) {
@@ -87,10 +87,24 @@ std::vector<std::vector<float>> generate_embeddings(
             embedding + 384
         );
 
+        //calculate the embedding's length.
+        float squared_length = 0.0f;
+
+        for (float value : sequence_embedding) {
+            squared_length += value * value;
+        }
+
+        float length = std::sqrt(squared_length);
+
+        //normalize the embedding to unit length.
+        if (length > 0.0f) {
+            for (float& value : sequence_embedding) {
+                value /= length;
+            }
+        }
+
         embeddings.push_back(sequence_embedding);
     }
 
     return embeddings;
 }
-
-

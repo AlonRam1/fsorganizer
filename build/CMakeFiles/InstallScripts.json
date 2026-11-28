@@ -9,6 +9,7 @@
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/dataset/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/tuning/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/organizer/cmake_install.cmake",
+		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/cmake_install.cmake",
 		"/home/big_poppa/Desktop/personal-projects/fsorganizer/build/test/cmake_install.cmake"
 	],

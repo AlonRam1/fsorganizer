@@ -238,6 +238,19 @@ organizer/fast:
 .PHONY : organizer/fast
 
 #=============================================================================
+# Target rules for targets named evaluation
+
+# Build rule for target.
+evaluation: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 evaluation
+.PHONY : evaluation
+
+# fast build rule for target.
+evaluation/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/evaluation/CMakeFiles/evaluation.dir/build.make src/lib/evaluation/CMakeFiles/evaluation.dir/build
+.PHONY : evaluation/fast
+
+#=============================================================================
 # Target rules for targets named clusterer_tuning
 
 # Build rule for target.
@@ -276,19 +289,6 @@ pipeline_integration_test/fast:
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/build
 .PHONY : pipeline_integration_test/fast
 
-#=============================================================================
-# Target rules for targets named clustering_test
-
-# Build rule for target.
-clustering_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clustering_test
-.PHONY : clustering_test
-
-# fast build rule for target.
-clustering_test/fast:
-	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/clustering_test.dir/build.make test/CMakeFiles/clustering_test.dir/build
-.PHONY : clustering_test/fast
-
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -303,9 +303,9 @@ help:
 	@echo "... clusterer"
 	@echo "... clusterer_tuning"
 	@echo "... clustering_accuracy"
-	@echo "... clustering_test"
 	@echo "... dataset"
 	@echo "... embedder"
+	@echo "... evaluation"
 	@echo "... namer"
 	@echo "... organizer"
 	@echo "... pipeline_integration_test"
