@@ -39,7 +39,7 @@ class Organizer
 		OrganizationResult organize_embeddings(
 				 	std::vector<std::vector<float>> embeddings,
 					const std::vector<std::string>& filenames,
-					OrganizerConfig config
+					OrganizerConfig config = OrganizerConfig()
 		);
 
 		std::vector<std::vector<float>> organize_filenames(

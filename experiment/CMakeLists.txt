@@ -1,6 +1,10 @@
 add_executable(clusterer_tuning clusterer_tuning.cpp)
-add_executable(clustering_accuracy clustering_accuracy.cpp) 
+add_executable(clustering_accuracy clustering_accuracy.cpp)
+add_executable(compare_clusterer_parameters compare_clusterer_parameters.cpp) 
+
 
 target_link_libraries(clusterer_tuning PRIVATE organizer tuning dataset)
 target_link_libraries(clustering_accuracy PRIVATE organizer dataset evaluation)
+target_link_libraries(compare_clusterer_parameters PRIVATE organizer evaluation dataset)
+
 

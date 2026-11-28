@@ -277,6 +277,19 @@ clustering_accuracy/fast:
 .PHONY : clustering_accuracy/fast
 
 #=============================================================================
+# Target rules for targets named compare_clusterer_parameters
+
+# Build rule for target.
+compare_clusterer_parameters: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 compare_clusterer_parameters
+.PHONY : compare_clusterer_parameters
+
+# fast build rule for target.
+compare_clusterer_parameters/fast:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/compare_clusterer_parameters.dir/build.make experiment/CMakeFiles/compare_clusterer_parameters.dir/build
+.PHONY : compare_clusterer_parameters/fast
+
+#=============================================================================
 # Target rules for targets named pipeline_integration_test
 
 # Build rule for target.
@@ -303,6 +316,7 @@ help:
 	@echo "... clusterer"
 	@echo "... clusterer_tuning"
 	@echo "... clustering_accuracy"
+	@echo "... compare_clusterer_parameters"
 	@echo "... dataset"
 	@echo "... embedder"
 	@echo "... evaluation"
