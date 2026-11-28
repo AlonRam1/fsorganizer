@@ -70,6 +70,7 @@ all: src/lib/namer/all
 all: src/lib/dataset/all
 all: src/lib/tuning/all
 all: src/lib/organizer/all
+all: experiment/all
 all: test/all
 .PHONY : all
 
@@ -81,6 +82,7 @@ codegen: src/lib/namer/codegen
 codegen: src/lib/dataset/codegen
 codegen: src/lib/tuning/codegen
 codegen: src/lib/organizer/codegen
+codegen: experiment/codegen
 codegen: test/codegen
 .PHONY : codegen
 
@@ -92,6 +94,7 @@ preinstall: src/lib/namer/preinstall
 preinstall: src/lib/dataset/preinstall
 preinstall: src/lib/tuning/preinstall
 preinstall: src/lib/organizer/preinstall
+preinstall: experiment/preinstall
 preinstall: test/preinstall
 .PHONY : preinstall
 
@@ -103,8 +106,28 @@ clean: src/lib/namer/clean
 clean: src/lib/dataset/clean
 clean: src/lib/tuning/clean
 clean: src/lib/organizer/clean
+clean: experiment/clean
 clean: test/clean
 .PHONY : clean
+
+#=============================================================================
+# Directory level rules for directory experiment
+
+# Recursive "all" directory target.
+experiment/all: experiment/CMakeFiles/clusterer_tuning.dir/all
+.PHONY : experiment/all
+
+# Recursive "codegen" directory target.
+experiment/codegen: experiment/CMakeFiles/clusterer_tuning.dir/codegen
+.PHONY : experiment/codegen
+
+# Recursive "preinstall" directory target.
+experiment/preinstall:
+.PHONY : experiment/preinstall
+
+# Recursive "clean" directory target.
+experiment/clean: experiment/CMakeFiles/clusterer_tuning.dir/clean
+.PHONY : experiment/clean
 
 #=============================================================================
 # Directory level rules for directory src/lib/clusterer
@@ -265,7 +288,7 @@ test/clean: test/CMakeFiles/pipeline_integration_test.dir/clean
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=13,14 "Built target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=15,16 "Built target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -282,7 +305,7 @@ tokenizer: src/lib/tokenizer/CMakeFiles/tokenizer.dir/rule
 # codegen rule for target.
 src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/tokenizer/CMakeFiles/tokenizer.dir/build.make src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=13,14 "Finished codegen for target tokenizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=15,16 "Finished codegen for target tokenizer"
 .PHONY : src/lib/tokenizer/CMakeFiles/tokenizer.dir/codegen
 
 # clean rule for target.
@@ -297,7 +320,7 @@ src/lib/tokenizer/CMakeFiles/tokenizer.dir/clean:
 src/lib/embedder/CMakeFiles/embedder.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target embedder"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Built target embedder"
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/all
 
 # Build rule for subdir invocation for target.
@@ -314,7 +337,7 @@ embedder: src/lib/embedder/CMakeFiles/embedder.dir/rule
 # codegen rule for target.
 src/lib/embedder/CMakeFiles/embedder.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/embedder/CMakeFiles/embedder.dir/build.make src/lib/embedder/CMakeFiles/embedder.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target embedder"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Finished codegen for target embedder"
 .PHONY : src/lib/embedder/CMakeFiles/embedder.dir/codegen
 
 # clean rule for target.
@@ -361,7 +384,7 @@ src/lib/clusterer/CMakeFiles/clusterer.dir/clean:
 src/lib/namer/CMakeFiles/namer.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Built target namer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=9,10 "Built target namer"
 .PHONY : src/lib/namer/CMakeFiles/namer.dir/all
 
 # Build rule for subdir invocation for target.
@@ -378,7 +401,7 @@ namer: src/lib/namer/CMakeFiles/namer.dir/rule
 # codegen rule for target.
 src/lib/namer/CMakeFiles/namer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/namer/CMakeFiles/namer.dir/build.make src/lib/namer/CMakeFiles/namer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=7,8 "Finished codegen for target namer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=9,10 "Finished codegen for target namer"
 .PHONY : src/lib/namer/CMakeFiles/namer.dir/codegen
 
 # clean rule for target.
@@ -393,7 +416,7 @@ src/lib/namer/CMakeFiles/namer.dir/clean:
 src/lib/dataset/CMakeFiles/dataset.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/lib/dataset/CMakeFiles/dataset.dir/build.make src/lib/dataset/CMakeFiles/dataset.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/dataset/CMakeFiles/dataset.dir/build.make src/lib/dataset/CMakeFiles/dataset.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target dataset"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target dataset"
 .PHONY : src/lib/dataset/CMakeFiles/dataset.dir/all
 
 # Build rule for subdir invocation for target.
@@ -410,7 +433,7 @@ dataset: src/lib/dataset/CMakeFiles/dataset.dir/rule
 # codegen rule for target.
 src/lib/dataset/CMakeFiles/dataset.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/dataset/CMakeFiles/dataset.dir/build.make src/lib/dataset/CMakeFiles/dataset.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target dataset"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target dataset"
 .PHONY : src/lib/dataset/CMakeFiles/dataset.dir/codegen
 
 # clean rule for target.
@@ -425,7 +448,7 @@ src/lib/dataset/CMakeFiles/dataset.dir/clean:
 src/lib/tuning/CMakeFiles/tuning.dir/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
 	$(MAKE) $(MAKESILENT) -f src/lib/tuning/CMakeFiles/tuning.dir/build.make src/lib/tuning/CMakeFiles/tuning.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/tuning/CMakeFiles/tuning.dir/build.make src/lib/tuning/CMakeFiles/tuning.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=15,16 "Built target tuning"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=17,18 "Built target tuning"
 .PHONY : src/lib/tuning/CMakeFiles/tuning.dir/all
 
 # Build rule for subdir invocation for target.
@@ -442,7 +465,7 @@ tuning: src/lib/tuning/CMakeFiles/tuning.dir/rule
 # codegen rule for target.
 src/lib/tuning/CMakeFiles/tuning.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/tuning/CMakeFiles/tuning.dir/build.make src/lib/tuning/CMakeFiles/tuning.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=15,16 "Finished codegen for target tuning"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=17,18 "Finished codegen for target tuning"
 .PHONY : src/lib/tuning/CMakeFiles/tuning.dir/codegen
 
 # clean rule for target.
@@ -454,15 +477,17 @@ src/lib/tuning/CMakeFiles/tuning.dir/clean:
 # Target rules for target src/lib/organizer/CMakeFiles/organizer.dir
 
 # All Build rule for target.
-src/lib/organizer/CMakeFiles/organizer.dir/all:
+src/lib/organizer/CMakeFiles/organizer.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
+src/lib/organizer/CMakeFiles/organizer.dir/all: src/lib/embedder/CMakeFiles/embedder.dir/all
+src/lib/organizer/CMakeFiles/organizer.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
 	$(MAKE) $(MAKESILENT) -f src/lib/organizer/CMakeFiles/organizer.dir/build.make src/lib/organizer/CMakeFiles/organizer.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/lib/organizer/CMakeFiles/organizer.dir/build.make src/lib/organizer/CMakeFiles/organizer.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=9,10 "Built target organizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=11,12 "Built target organizer"
 .PHONY : src/lib/organizer/CMakeFiles/organizer.dir/all
 
 # Build rule for subdir invocation for target.
 src/lib/organizer/CMakeFiles/organizer.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/lib/organizer/CMakeFiles/organizer.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
 .PHONY : src/lib/organizer/CMakeFiles/organizer.dir/rule
@@ -474,13 +499,51 @@ organizer: src/lib/organizer/CMakeFiles/organizer.dir/rule
 # codegen rule for target.
 src/lib/organizer/CMakeFiles/organizer.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f src/lib/organizer/CMakeFiles/organizer.dir/build.make src/lib/organizer/CMakeFiles/organizer.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=9,10 "Finished codegen for target organizer"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=11,12 "Finished codegen for target organizer"
 .PHONY : src/lib/organizer/CMakeFiles/organizer.dir/codegen
 
 # clean rule for target.
 src/lib/organizer/CMakeFiles/organizer.dir/clean:
 	$(MAKE) $(MAKESILENT) -f src/lib/organizer/CMakeFiles/organizer.dir/build.make src/lib/organizer/CMakeFiles/organizer.dir/clean
 .PHONY : src/lib/organizer/CMakeFiles/organizer.dir/clean
+
+#=============================================================================
+# Target rules for target experiment/CMakeFiles/clusterer_tuning.dir
+
+# All Build rule for target.
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/embedder/CMakeFiles/embedder.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/dataset/CMakeFiles/dataset.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/tuning/CMakeFiles/tuning.dir/all
+experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/organizer/CMakeFiles/organizer.dir/all
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/depend
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target clusterer_tuning"
+.PHONY : experiment/CMakeFiles/clusterer_tuning.dir/all
+
+# Build rule for subdir invocation for target.
+experiment/CMakeFiles/clusterer_tuning.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 16
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 experiment/CMakeFiles/clusterer_tuning.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
+.PHONY : experiment/CMakeFiles/clusterer_tuning.dir/rule
+
+# Convenience name for target.
+clusterer_tuning: experiment/CMakeFiles/clusterer_tuning.dir/rule
+.PHONY : clusterer_tuning
+
+# codegen rule for target.
+experiment/CMakeFiles/clusterer_tuning.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target clusterer_tuning"
+.PHONY : experiment/CMakeFiles/clusterer_tuning.dir/codegen
+
+# clean rule for target.
+experiment/CMakeFiles/clusterer_tuning.dir/clean:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/clean
+.PHONY : experiment/CMakeFiles/clusterer_tuning.dir/clean
 
 #=============================================================================
 # Target rules for target test/CMakeFiles/pipeline_integration_test.dir
@@ -492,7 +555,7 @@ test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/clusterer/CMakeFiles/
 test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=11,12 "Built target pipeline_integration_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=13,14 "Built target pipeline_integration_test"
 .PHONY : test/CMakeFiles/pipeline_integration_test.dir/all
 
 # Build rule for subdir invocation for target.
@@ -509,7 +572,7 @@ pipeline_integration_test: test/CMakeFiles/pipeline_integration_test.dir/rule
 # codegen rule for target.
 test/CMakeFiles/pipeline_integration_test.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=11,12 "Finished codegen for target pipeline_integration_test"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=13,14 "Finished codegen for target pipeline_integration_test"
 .PHONY : test/CMakeFiles/pipeline_integration_test.dir/codegen
 
 # clean rule for target.

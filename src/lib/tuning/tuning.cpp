@@ -1,5 +1,5 @@
+
 #include "tuning.hpp"
-#include "clusterer.hpp"
 
 #include <iostream>
 #include <limits>
@@ -8,7 +8,8 @@
 #include <vector>
 
 std::vector<SweepResult> run_parameter_sweep(
-    const std::vector<std::vector<float>>& embeddings
+    Organizer& organizer,
+    const std::vector<std::string>& filenames
 )
 {
     const std::vector<double> epsilon_values = {
@@ -22,6 +23,11 @@ std::vector<SweepResult> run_parameter_sweep(
 
     std::vector<SweepResult> results;
 
+
+    const std::size_t noise_label =
+        std::numeric_limits<std::size_t>::max();
+
+	//run hyperparameter sweeping
     for (std::size_t epsilon_index = 0;
          epsilon_index < epsilon_values.size();
          epsilon_index++)
@@ -32,42 +38,44 @@ std::vector<SweepResult> run_parameter_sweep(
              min_size_index < min_size_values.size();
              min_size_index++)
         {
+
+			//for every combination of epsilon and min_size:
+			//1. run the ML pipeline
+			//2. construct a SweepResult object and push it into the results vector
             const std::size_t min_size =
                 min_size_values[min_size_index];
 
-            const std::vector<std::size_t> labels =
-                cluster_embeddings(
-                    embeddings,
-                    epsilon,
-                    min_size
-                );
+            OrganizerConfig config;
+            config.epsilon = epsilon;
+            config.min_size = min_size;
 
-            if (labels.size() != embeddings.size())
+            const OrganizationResult organization =
+                organizer.organize_filenames(filenames, config);
+
+            if (organization.assignments.size() != filenames.size())
             {
                 throw std::runtime_error(
-                    "Cluster label count does not match embedding count"
+                    "Assignment count does not match filename count"
                 );
             }
-
-            // mlpack DBSCAN commonly uses SIZE_MAX for noise.
-            // Verify this convention against your installed mlpack version.
-            const std::size_t noise_label =
-                std::numeric_limits<std::size_t>::max();
 
             std::set<std::size_t> cluster_ids;
             std::size_t noise_count = 0;
 
-            for (std::size_t label_index = 0;
-                 label_index < labels.size();
-                 label_index++)
+            for (std::size_t assignment_index = 0;
+                 assignment_index < organization.assignments.size();
+                 assignment_index++)
             {
-                if (labels[label_index] == noise_label)
+                const std::size_t cluster_id =
+                    organization.assignments[assignment_index].cluster_id;
+
+                if (cluster_id == noise_label)
                 {
                     noise_count++;
                 }
                 else
                 {
-                    cluster_ids.insert(labels[label_index]);
+                    cluster_ids.insert(cluster_id);
                 }
             }
 
@@ -90,4 +98,3 @@ std::vector<SweepResult> run_parameter_sweep(
 
     return results;
 }
-

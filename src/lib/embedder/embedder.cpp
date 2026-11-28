@@ -59,9 +59,11 @@ std::vector<std::vector<float>> generate_embeddings(
     int result = llama_decode(instance->context, batch); //run the batch through the model
 
     if (result != 0) {
-        throw std::runtime_error("Failed to evaluate token batch");
-    }
-
+    	throw std::runtime_error(
+        	"Failed to encode token batch. Error code: "
+        	+ std::to_string(result)
+    	);
+	}
     std::vector<std::vector<float>> embeddings;
 
 	//loop through all sequences, get their respective embeddings, and push them into the returned embeddings vector

@@ -16,6 +16,7 @@ add_subdirectory(src/lib/namer)
 add_subdirectory(src/lib/dataset)
 add_subdirectory(src/lib/tuning)
 add_subdirectory(src/lib/organizer)
+add_subdirectory(experiment)
 add_subdirectory(test)
 
 
