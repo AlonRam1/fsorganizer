@@ -15,6 +15,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/dataset/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/embedder/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/namer/CMakeLists.txt"
+  "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/organizer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tokenizer/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/src/lib/tuning/CMakeLists.txt"
   "/home/big_poppa/Desktop/personal-projects/fsorganizer/test/CMakeLists.txt"
@@ -83,6 +84,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "src/lib/namer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/dataset/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/lib/tuning/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "src/lib/organizer/CMakeFiles/CMakeDirectoryInformation.cmake"
   "test/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
@@ -94,5 +96,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/lib/namer/CMakeFiles/namer.dir/DependInfo.cmake"
   "src/lib/dataset/CMakeFiles/dataset.dir/DependInfo.cmake"
   "src/lib/tuning/CMakeFiles/tuning.dir/DependInfo.cmake"
+  "src/lib/organizer/CMakeFiles/organizer.dir/DependInfo.cmake"
   "test/CMakeFiles/pipeline_integration_test.dir/DependInfo.cmake"
   )

@@ -225,6 +225,19 @@ tuning/fast:
 .PHONY : tuning/fast
 
 #=============================================================================
+# Target rules for targets named organizer
+
+# Build rule for target.
+organizer: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 organizer
+.PHONY : organizer
+
+# fast build rule for target.
+organizer/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/organizer/CMakeFiles/organizer.dir/build.make src/lib/organizer/CMakeFiles/organizer.dir/build
+.PHONY : organizer/fast
+
+#=============================================================================
 # Target rules for targets named pipeline_integration_test
 
 # Build rule for target.
@@ -252,6 +265,7 @@ help:
 	@echo "... dataset"
 	@echo "... embedder"
 	@echo "... namer"
+	@echo "... organizer"
 	@echo "... pipeline_integration_test"
 	@echo "... tokenizer"
 	@echo "... tuning"
