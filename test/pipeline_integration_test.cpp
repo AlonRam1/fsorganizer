@@ -1,10 +1,10 @@
-#include <gtest/gtest.h>
-
 #include "tokenizer.hpp"
 #include "embedder.hpp"
 #include "clusterer.hpp"
 #include "namer.hpp"
+#include "dataset.hpp"
 
+#include <gtest/gtest.h>
 #include <cstddef>
 #include <iostream>
 #include <limits>
@@ -15,17 +15,10 @@
 TEST(PipelineIntegrationTest, FilenamesAreClusteredAndNamed)
 {
     //prepare representative input filenames
-    const std::vector<std::string> filenames = {
-        "January_invoice.pdf",
-        "tax_receipt_2025.pdf",
-        "annual_budget.xlsx",
-        "beach_vacation.jpg",
-        "family_photo.jpg",
-        "holiday_images.png",
-        "main.cpp",
-        "debug_compiler.cpp",
-        "programming_notes.txt"
-    };
+    const std::string dataset_path =
+		"data/examples/filename_examples.csv";
+	ExampleDataset dataset = load_dataset(dataset_path);
+	std::vector<std::string> filenames = dataset.filenames;
 
 	//initialize embedder
 	const std::string model_path =
@@ -52,17 +45,34 @@ TEST(PipelineIntegrationTest, FilenamesAreClusteredAndNamed)
     }
 
     //generate embeddings
-  	llama_batch batch = create_llama_batch(token_sequences);
+    std::vector<std::vector<float>> embeddings;
 
-	const std::vector<std::vector<float>> embeddings =
-		generate_embeddings(
-	        instance,
-	        batch,
-  	      token_sequences.size()
-	    );
-	
+    for (std::size_t i = 0; i < token_sequences.size(); i += 16)
+    {
+        std::vector<std::vector<llama_token>> batch_sequences;
+
+        for (std::size_t j = i;
+             j < i + 16 && j < token_sequences.size();
+             j++)
+        {
+            batch_sequences.push_back(token_sequences[j]);
+        }
+
+        llama_batch batch = create_llama_batch(batch_sequences);
+
+        const std::vector<std::vector<float>> batch_embeddings =
+            generate_embeddings(
+                instance,
+                batch,
+                batch_sequences.size()
+            );
+
+        for (const std::vector<float>& embedding : batch_embeddings)
+        {
+            embeddings.push_back(embedding);
+        }
+    }	
 	free_embedder(instance);
-	llama_batch_free(batch);
 
 	ASSERT_EQ(embeddings.size(), filenames.size());
 
@@ -72,7 +82,7 @@ TEST(PipelineIntegrationTest, FilenamesAreClusteredAndNamed)
 	}  
 
 	//cluster the embeddings
-    const double epsilon = 7; //OG: 0.8
+    const double epsilon = 7;
     const std::size_t min_size = 2;
 
     const std::vector<std::size_t> cluster_labels =

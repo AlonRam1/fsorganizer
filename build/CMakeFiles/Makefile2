@@ -553,6 +553,7 @@ test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/tokenizer/CMakeFiles/
 test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/embedder/CMakeFiles/embedder.dir/all
 test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
 test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
+test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/dataset/CMakeFiles/dataset.dir/all
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/depend
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=13,14 "Built target pipeline_integration_test"
@@ -560,7 +561,7 @@ test/CMakeFiles/pipeline_integration_test.dir/all: src/lib/namer/CMakeFiles/name
 
 # Build rule for subdir invocation for target.
 test/CMakeFiles/pipeline_integration_test.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 10
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 12
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test/CMakeFiles/pipeline_integration_test.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
 .PHONY : test/CMakeFiles/pipeline_integration_test.dir/rule
