@@ -8,7 +8,7 @@ embedder* create_embedder(const std::string& model_path)
     llama_model_params model_params = llama_model_default_params();
 
     llama_model* model = llama_model_load_from_file(
-        model_path.c_str(),
+        model_path.c_str(), //method expects the model path in the form of a C style string
         model_params
     );
 
@@ -56,7 +56,7 @@ std::vector<std::vector<float>> generate_embeddings(
     llama_batch& batch,
     size_t sequence_count
 ) {
-    int result = llama_encode(instance->context, batch);
+    int result = llama_encode(instance->context, batch); //generate embeddings from the given batch using the encoder architecture (embeddings are stored in context object)
 
     if (result != 0) {
         throw std::runtime_error(
@@ -67,6 +67,7 @@ std::vector<std::vector<float>> generate_embeddings(
 
     std::vector<std::vector<float>> embeddings;
 
+	//extract each embedding from the context object, normalize it (so it works with the clustering algorithm), and push it to the result vector
     for (size_t sequence_index = 0;
          sequence_index < sequence_count;
          sequence_index++) {

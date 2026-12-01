@@ -29,6 +29,7 @@ float get_organizer_accuracy(bool print_flag, std::string path)
     		std::cout << std::string(80, '-') << "\n";
 		}	
 
+		//evaluate number of correct predictions
     	int num_of_samples = dataset.filenames.size();
     	int correct_predictions = 0;
 
@@ -48,6 +49,7 @@ float get_organizer_accuracy(bool print_flag, std::string path)
 			}
     	}
 		
+		//print final results
 		float accuracy = (100.0 * correct_predictions / num_of_samples);
 
 		if(print_flag)
@@ -68,6 +70,7 @@ float get_organizer_accuracy_from_embeddings(
     OrganizerConfig config
 )
 {
+	//load the dataset to get the correct labels
     ExampleDataset dataset = load_dataset(path);
 
     if (embeddings.size() != dataset.filenames.size())
@@ -77,6 +80,7 @@ float get_organizer_accuracy_from_embeddings(
         );
     }
 
+	//cluster and name the embeddings (using the organizer library)
     Organizer organizer;
     OrganizationResult result = organizer.organize_embeddings(
         embeddings,
@@ -96,6 +100,7 @@ float get_organizer_accuracy_from_embeddings(
         std::cout << std::string(80, '-') << "\n";
     }
 
+	//evaluate number of correct predictions
     int num_of_samples = static_cast<int>(dataset.filenames.size());
     int correct_predictions = 0;
 
@@ -117,6 +122,7 @@ float get_organizer_accuracy_from_embeddings(
         }
     }
 
+	//print results
     float accuracy = 0.0f;
 
     if (num_of_samples > 0)

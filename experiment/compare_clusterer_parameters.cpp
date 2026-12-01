@@ -1,3 +1,4 @@
+
 #include "dataset.hpp"
 #include "evaluation.hpp"
 #include "organizer.hpp"
@@ -22,21 +23,24 @@ int main(int argc, char* argv[])
 
     std::vector<double> epsilon_values;
 
-    float min_epsilon = 0.6, max_epsilon = 1.0, increment = 0.01;
+    float min_epsilon = 0.67, max_epsilon = 0.68, increment = 0.0001;
     for (float i = min_epsilon; i <= max_epsilon; i += increment) {
         epsilon_values.push_back(i);
     }
 
-    const std::vector<std::size_t> min_size_values = {
-        2, 3, 4
-    };
+    std::vector<std::size_t> min_size_values;
+
+    std::size_t min_min_size = 2.0, max_min_size = 3, min_size_increment = 1;
+    for (std::size_t i = min_min_size; i <= max_min_size; i += min_size_increment) {
+        min_size_values.push_back(i);
+    }
 
     if (argc > 1)
     {
         ExampleDataset dataset = load_dataset(argv[1]);
         std::vector<std::vector<float>> embeddings = organizer.organize_filenames(dataset.filenames);
 
-        std::cout << std::fixed << std::setprecision(2);
+        std::cout << std::fixed << std::setprecision(4);
 
         for (std::size_t epsilon_index = 0;
              epsilon_index < epsilon_values.size();
@@ -75,7 +79,7 @@ int main(int argc, char* argv[])
         ExampleDataset dataset = load_dataset(path);
         std::vector<std::vector<float>> embeddings = organizer.organize_filenames(dataset.filenames);
 
-        std::cout << std::fixed << std::setprecision(2);
+        std::cout << std::fixed << std::setprecision(4);
 
         for (std::size_t epsilon_index = 0;
              epsilon_index < epsilon_values.size();

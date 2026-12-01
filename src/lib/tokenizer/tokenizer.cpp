@@ -77,7 +77,7 @@ llama_batch create_llama_batch(
 
 	//create llama batch object with the measured size of the total tokens
 	//in constructor:
-	//embd = 0 since we are passing token IDs and not floating point embedding vectors
+	//embd = 0 since we are passing token IDs and not embedding vectors
 	//n_seq_max = 1 since each token ID belongs to exactly 1 sequence ID
     llama_batch batch = llama_batch_init(total_tokens, 0, 1); 
 

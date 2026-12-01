@@ -13,6 +13,7 @@ Organizer::Organizer(const std::string& model_path){
 	this->emb = create_embedder(model_path);
 }
 
+//run organizer pipeline from start (raw filenames) to finish (OrganizationResult object)
 OrganizationResult Organizer::organize(
             const std::vector<std::string>& filenames,
             OrganizerConfig config
@@ -47,6 +48,7 @@ OrganizationResult Organizer::organize(
 
     	llama_batch_free(batch);
 
+		//push embeddings from current batch into embeddings vector
     	for (const std::vector<float>& embedding : batch_embeddings)
     	{
     		embeddings.push_back(embedding);
@@ -89,6 +91,7 @@ OrganizationResult Organizer::organize(
     return result;
 }
 
+//run organization pipeline from the clustering stage to the end of it (OrganizationResult object)
 OrganizationResult Organizer::organize_embeddings(
 				 	std::vector<std::vector<float>> embeddings,
 					const std::vector<std::string>& filenames,
@@ -130,7 +133,7 @@ OrganizationResult Organizer::organize_embeddings(
     return result;
 }
 
-
+//run organization pipeline from the start (raw filenames) to the embedding stage
 std::vector<std::vector<float>> Organizer::organize_filenames(
 				const std::vector<std::string>& filenames
 				){
