@@ -119,13 +119,13 @@ clean: test/clean
 
 # Recursive "all" directory target.
 experiment/all: experiment/CMakeFiles/clusterer_tuning.dir/all
-experiment/all: experiment/CMakeFiles/clustering_accuracy.dir/all
+experiment/all: experiment/CMakeFiles/clusterer_accuracy.dir/all
 experiment/all: experiment/CMakeFiles/compare_clusterer_parameters.dir/all
 .PHONY : experiment/all
 
 # Recursive "codegen" directory target.
 experiment/codegen: experiment/CMakeFiles/clusterer_tuning.dir/codegen
-experiment/codegen: experiment/CMakeFiles/clustering_accuracy.dir/codegen
+experiment/codegen: experiment/CMakeFiles/clusterer_accuracy.dir/codegen
 experiment/codegen: experiment/CMakeFiles/compare_clusterer_parameters.dir/codegen
 .PHONY : experiment/codegen
 
@@ -135,7 +135,7 @@ experiment/preinstall:
 
 # Recursive "clean" directory target.
 experiment/clean: experiment/CMakeFiles/clusterer_tuning.dir/clean
-experiment/clean: experiment/CMakeFiles/clustering_accuracy.dir/clean
+experiment/clean: experiment/CMakeFiles/clusterer_accuracy.dir/clean
 experiment/clean: experiment/CMakeFiles/compare_clusterer_parameters.dir/clean
 .PHONY : experiment/clean
 
@@ -587,7 +587,7 @@ experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/tuning/CMakeFiles/tuning
 experiment/CMakeFiles/clusterer_tuning.dir/all: src/lib/organizer/CMakeFiles/organizer.dir/all
 	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/depend
 	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target clusterer_tuning"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target clusterer_tuning"
 .PHONY : experiment/CMakeFiles/clusterer_tuning.dir/all
 
 # Build rule for subdir invocation for target.
@@ -604,7 +604,7 @@ clusterer_tuning: experiment/CMakeFiles/clusterer_tuning.dir/rule
 # codegen rule for target.
 experiment/CMakeFiles/clusterer_tuning.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target clusterer_tuning"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target clusterer_tuning"
 .PHONY : experiment/CMakeFiles/clusterer_tuning.dir/codegen
 
 # clean rule for target.
@@ -613,42 +613,42 @@ experiment/CMakeFiles/clusterer_tuning.dir/clean:
 .PHONY : experiment/CMakeFiles/clusterer_tuning.dir/clean
 
 #=============================================================================
-# Target rules for target experiment/CMakeFiles/clustering_accuracy.dir
+# Target rules for target experiment/CMakeFiles/clusterer_accuracy.dir
 
 # All Build rule for target.
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/embedder/CMakeFiles/embedder.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/dataset/CMakeFiles/dataset.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/organizer/CMakeFiles/organizer.dir/all
-experiment/CMakeFiles/clustering_accuracy.dir/all: src/lib/evaluation/CMakeFiles/evaluation.dir/all
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clustering_accuracy.dir/build.make experiment/CMakeFiles/clustering_accuracy.dir/depend
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clustering_accuracy.dir/build.make experiment/CMakeFiles/clustering_accuracy.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Built target clustering_accuracy"
-.PHONY : experiment/CMakeFiles/clustering_accuracy.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/tokenizer/CMakeFiles/tokenizer.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/embedder/CMakeFiles/embedder.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/clusterer/CMakeFiles/clusterer.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/namer/CMakeFiles/namer.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/dataset/CMakeFiles/dataset.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/organizer/CMakeFiles/organizer.dir/all
+experiment/CMakeFiles/clusterer_accuracy.dir/all: src/lib/evaluation/CMakeFiles/evaluation.dir/all
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_accuracy.dir/build.make experiment/CMakeFiles/clusterer_accuracy.dir/depend
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_accuracy.dir/build.make experiment/CMakeFiles/clusterer_accuracy.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Built target clusterer_accuracy"
+.PHONY : experiment/CMakeFiles/clusterer_accuracy.dir/all
 
 # Build rule for subdir invocation for target.
-experiment/CMakeFiles/clustering_accuracy.dir/rule: cmake_check_build_system
+experiment/CMakeFiles/clusterer_accuracy.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 16
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 experiment/CMakeFiles/clustering_accuracy.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 experiment/CMakeFiles/clusterer_accuracy.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles 0
-.PHONY : experiment/CMakeFiles/clustering_accuracy.dir/rule
+.PHONY : experiment/CMakeFiles/clusterer_accuracy.dir/rule
 
 # Convenience name for target.
-clustering_accuracy: experiment/CMakeFiles/clustering_accuracy.dir/rule
-.PHONY : clustering_accuracy
+clusterer_accuracy: experiment/CMakeFiles/clusterer_accuracy.dir/rule
+.PHONY : clusterer_accuracy
 
 # codegen rule for target.
-experiment/CMakeFiles/clustering_accuracy.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clustering_accuracy.dir/build.make experiment/CMakeFiles/clustering_accuracy.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=5,6 "Finished codegen for target clustering_accuracy"
-.PHONY : experiment/CMakeFiles/clustering_accuracy.dir/codegen
+experiment/CMakeFiles/clusterer_accuracy.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_accuracy.dir/build.make experiment/CMakeFiles/clusterer_accuracy.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles --progress-num=3,4 "Finished codegen for target clusterer_accuracy"
+.PHONY : experiment/CMakeFiles/clusterer_accuracy.dir/codegen
 
 # clean rule for target.
-experiment/CMakeFiles/clustering_accuracy.dir/clean:
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clustering_accuracy.dir/build.make experiment/CMakeFiles/clustering_accuracy.dir/clean
-.PHONY : experiment/CMakeFiles/clustering_accuracy.dir/clean
+experiment/CMakeFiles/clusterer_accuracy.dir/clean:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_accuracy.dir/build.make experiment/CMakeFiles/clusterer_accuracy.dir/clean
+.PHONY : experiment/CMakeFiles/clusterer_accuracy.dir/clean
 
 #=============================================================================
 # Target rules for target experiment/CMakeFiles/compare_clusterer_parameters.dir

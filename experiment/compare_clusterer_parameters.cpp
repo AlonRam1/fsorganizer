@@ -1,10 +1,11 @@
-
 #include "dataset.hpp"
 #include "evaluation.hpp"
 #include "organizer.hpp"
+#include "clusterer.hpp"
 
 #include <iostream>
 #include <iomanip>
+#include <limits>
 
 
 int main(int argc, char* argv[])
@@ -30,7 +31,7 @@ int main(int argc, char* argv[])
 
     std::vector<std::size_t> min_size_values;
 
-    std::size_t min_min_size = 2.0, max_min_size = 3, min_size_increment = 1;
+    std::size_t min_min_size = 2, max_min_size = 3, min_size_increment = 1;
     for (std::size_t i = min_min_size; i <= max_min_size; i += min_size_increment) {
         min_size_values.push_back(i);
     }
@@ -59,15 +60,34 @@ int main(int argc, char* argv[])
                 config.epsilon = epsilon;
                 config.min_size = min_size;
 
+                std::vector<std::size_t> assignments =
+                    cluster_embeddings(embeddings, epsilon, min_size);
+
+                double ari = adjusted_rand_index(
+                    dataset.expected_categories,
+                    assignments
+                );
+
+                std::size_t noise_count = 0;
+                for (std::size_t i = 0; i < assignments.size(); i++)
+                {
+                    if (assignments[i] == std::numeric_limits<std::size_t>::max())
+                    {
+                        noise_count++;
+                    }
+                }
+
                 float accuracy = get_organizer_accuracy_from_embeddings(
                     false,
                     argv[1],
                     embeddings,
-					config
+                    config
                 );
 
                 std::cout << "epsilon: " << epsilon
                           << " | min_size: " << min_size
+                          << " | ARI: " << ari
+                          << " | noise: " << noise_count
                           << " | accuracy: " << accuracy
                           << "%\n";
             }
@@ -98,15 +118,34 @@ int main(int argc, char* argv[])
                 config.epsilon = epsilon;
                 config.min_size = min_size;
 
+                std::vector<std::size_t> assignments =
+                    cluster_embeddings(embeddings, epsilon, min_size);
+
+                double ari = adjusted_rand_index(
+                    dataset.expected_categories,
+                    assignments
+                );
+
+                std::size_t noise_count = 0;
+                for (std::size_t i = 0; i < assignments.size(); i++)
+                {
+                    if (assignments[i] == std::numeric_limits<std::size_t>::max())
+                    {
+                        noise_count++;
+                    }
+                }
+
                 float accuracy = get_organizer_accuracy_from_embeddings(
                     false,
                     path,
                     embeddings,
-					config
+                    config
                 );
 
                 std::cout << "epsilon: " << epsilon
                           << " | min_size: " << min_size
+                          << " | ARI: " << ari
+                          << " | noise: " << noise_count
                           << " | accuracy: " << accuracy
                           << "%\n";
             }

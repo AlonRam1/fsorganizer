@@ -36,44 +36,33 @@ std::vector<SweepResult> run_parameter_sweep(
         organizer.organize_filenames(filenames);
 
     //run hyperparameter sweep
-    for (std::size_t epsilon_index = 0;
-         epsilon_index < epsilon_values.size();
-         epsilon_index++)
+    for (std::size_t epsilon_index = 0 ; epsilon_index < epsilon_values.size() ; epsilon_index++)
     {
         const double epsilon = epsilon_values[epsilon_index];
 
-        for (std::size_t min_size_index = 0;
-             min_size_index < min_size_values.size();
-             min_size_index++)
+        for (std::size_t min_size_index = 0 ; min_size_index < min_size_values.size() ; min_size_index++)
         {
-            const std::size_t min_size =
-                min_size_values[min_size_index];
+            const std::size_t min_size = min_size_values[min_size_index];
 
+			//cluster and name the embeddings (using organizer library)
             OrganizerConfig config;
             config.epsilon = epsilon;
             config.min_size = min_size;
 
-            OrganizationResult organization =
-                organizer.organize_embeddings(
-                    embeddings, filenames, config
-                );
+            OrganizationResult organization = organizer.organize_embeddings(embeddings, filenames, config);
 
             if (organization.assignments.size() != filenames.size())
             {
-                throw std::runtime_error(
-                    "Assignment count does not match filename count"
-                );
+                throw std::runtime_error("Assignment count does not match filename count");
             }
 
+			//count the number of clusters (using a set, and iterating through all the file assignments (type from organization library))
             std::set<std::size_t> cluster_ids;
             std::size_t noise_count = 0;
 
-            for (std::size_t assignment_index = 0;
-                 assignment_index < organization.assignments.size();
-                 assignment_index++)
+            for (std::size_t assignment_index = 0 ; assignment_index < organization.assignments.size() ; assignment_index++)
             {
-                const std::size_t cluster_id =
-                    organization.assignments[assignment_index].cluster_id;
+                const std::size_t cluster_id = organization.assignments[assignment_index].cluster_id;
 
                 if (cluster_id == noise_label)
                 {

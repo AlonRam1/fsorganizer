@@ -103,7 +103,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/lib/organizer/CMakeFiles/organizer.dir/DependInfo.cmake"
   "src/lib/evaluation/CMakeFiles/evaluation.dir/DependInfo.cmake"
   "experiment/CMakeFiles/clusterer_tuning.dir/DependInfo.cmake"
-  "experiment/CMakeFiles/clustering_accuracy.dir/DependInfo.cmake"
+  "experiment/CMakeFiles/clusterer_accuracy.dir/DependInfo.cmake"
   "experiment/CMakeFiles/compare_clusterer_parameters.dir/DependInfo.cmake"
   "test/CMakeFiles/pipeline_integration_test.dir/DependInfo.cmake"
   )

@@ -6,7 +6,8 @@
 #include <iostream>
 #include <iomanip>
 #include <stdexcept>
-
+#include <map>
+#include <limits>
 
 float get_organizer_accuracy(bool print_flag, std::string path)
 {
@@ -136,4 +137,66 @@ float get_organizer_accuracy_from_embeddings(
     }
 
     return accuracy;
+}
+
+double adjusted_rand_index(
+    const std::vector<std::string>& expected,
+    const std::vector<std::size_t>& predicted)
+{
+    if (expected.size() != predicted.size())
+        return 0.0;
+
+    const std::size_t noise = std::numeric_limits<std::size_t>::max();
+
+    std::map<std::string, std::size_t> expected_counts;
+    std::map<std::size_t, std::size_t> cluster_counts;
+    std::map<std::pair<std::string, std::size_t>, std::size_t> counts;
+
+    std::size_t n = 0;
+
+    for (std::size_t i = 0; i < expected.size(); ++i)
+    {
+        if (predicted[i] == noise)
+            continue;
+
+        expected_counts[expected[i]]++;
+        cluster_counts[predicted[i]]++;
+        counts[{expected[i], predicted[i]}]++;
+        n++;
+    }
+
+    if (n < 2)
+        return 0.0;
+
+    double index = 0.0;
+    double expected_sum = 0.0;
+    double cluster_sum = 0.0;
+
+    for (const auto& entry : counts)
+    {
+        double count = entry.second;
+        index += count * (count - 1.0) / 2.0;
+    }
+
+    for (const auto& entry : expected_counts)
+    {
+        double count = entry.second;
+        expected_sum += count * (count - 1.0) / 2.0;
+    }
+
+    for (const auto& entry : cluster_counts)
+    {
+        double count = entry.second;
+        cluster_sum += count * (count - 1.0) / 2.0;
+    }
+
+    double total_pairs = n * (n - 1.0) / 2.0;
+    double expected_index = expected_sum * cluster_sum / total_pairs;
+    double max_index = (expected_sum + cluster_sum) / 2.0;
+    double denominator = max_index - expected_index;
+
+    if (denominator == 0.0)
+        return 1.0;
+
+    return (index - expected_index) / denominator;
 }

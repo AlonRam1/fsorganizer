@@ -17,4 +17,9 @@ float get_organizer_accuracy_from_embeddings(
     OrganizerConfig config
 );
 
+double adjusted_rand_index(
+    const std::vector<std::string>& expected,
+    const std::vector<std::size_t>& predicted
+);
+
 

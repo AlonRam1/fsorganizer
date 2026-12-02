@@ -264,17 +264,17 @@ clusterer_tuning/fast:
 .PHONY : clusterer_tuning/fast
 
 #=============================================================================
-# Target rules for targets named clustering_accuracy
+# Target rules for targets named clusterer_accuracy
 
 # Build rule for target.
-clustering_accuracy: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clustering_accuracy
-.PHONY : clustering_accuracy
+clusterer_accuracy: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clusterer_accuracy
+.PHONY : clusterer_accuracy
 
 # fast build rule for target.
-clustering_accuracy/fast:
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clustering_accuracy.dir/build.make experiment/CMakeFiles/clustering_accuracy.dir/build
-.PHONY : clustering_accuracy/fast
+clusterer_accuracy/fast:
+	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_accuracy.dir/build.make experiment/CMakeFiles/clusterer_accuracy.dir/build
+.PHONY : clusterer_accuracy/fast
 
 #=============================================================================
 # Target rules for targets named compare_clusterer_parameters
@@ -314,8 +314,8 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... clusterer"
+	@echo "... clusterer_accuracy"
 	@echo "... clusterer_tuning"
-	@echo "... clustering_accuracy"
 	@echo "... compare_clusterer_parameters"
 	@echo "... dataset"
 	@echo "... embedder"

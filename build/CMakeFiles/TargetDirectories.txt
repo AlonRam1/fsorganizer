@@ -52,7 +52,7 @@
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/CMakeFiles/rebuild_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clusterer_tuning.dir
-/home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clustering_accuracy.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clusterer_accuracy.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/compare_clusterer_parameters.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/package.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/package_source.dir
