@@ -251,19 +251,6 @@ evaluation/fast:
 .PHONY : evaluation/fast
 
 #=============================================================================
-# Target rules for targets named clusterer_tuning
-
-# Build rule for target.
-clusterer_tuning: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clusterer_tuning
-.PHONY : clusterer_tuning
-
-# fast build rule for target.
-clusterer_tuning/fast:
-	$(MAKE) $(MAKESILENT) -f experiment/CMakeFiles/clusterer_tuning.dir/build.make experiment/CMakeFiles/clusterer_tuning.dir/build
-.PHONY : clusterer_tuning/fast
-
-#=============================================================================
 # Target rules for targets named clusterer_accuracy
 
 # Build rule for target.
@@ -315,7 +302,6 @@ help:
 	@echo "... test"
 	@echo "... clusterer"
 	@echo "... clusterer_accuracy"
-	@echo "... clusterer_tuning"
 	@echo "... compare_clusterer_parameters"
 	@echo "... dataset"
 	@echo "... embedder"
