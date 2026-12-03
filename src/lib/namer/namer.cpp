@@ -1,96 +1,137 @@
+
 #include "namer.hpp"
+#include "httplib.h"
+#include "nlohmann/json.hpp"
 
-#include <algorithm>
-#include <cctype>
-#include <cstddef>
-#include <limits>
-#include <stdexcept>
+#include <iostream>
 #include <string>
-#include <unordered_map>
 #include <vector>
-
-std::string lowercase(std::string text)
-{
-    std::transform(
-        text.begin(),
-        text.end(),
-        text.begin(),
-        [](unsigned char character) {
-            return static_cast<char>(std::tolower(character));
-        }
-    );
-
-    return text;
-}
+#include <map>
 
 std::vector<named_cluster> name_clusters(
     const std::vector<std::string>& filenames,
-    const std::vector<size_t>& cluster_labels
-) {
-    if (filenames.size() != cluster_labels.size()) {
-        throw std::invalid_argument(
-            "Filename count must match cluster label count"
-        );
-    }
-
-        const std::vector<naming_rule> rules = {
-        {"Finance", {"invoice", "receipt", "tax", "budget", "financial"}},
-        {"Photos", {"photo", "vacation", "holiday", "beach", "image"}},
-        {"Programming", {"code", "source", "compiler", "debug", "programming"}},
-        {"Documents", {"report", "document", "notes", "letter", "summary"}},
-        {"Media", {"video", "audio", "music", "podcast", "movie", "media"}},
-        {"Work", {"meeting", "project", "presentation", "schedule", "work"}},
-        {"Archives", {"archive", "backup", "snapshot", "bundle", "compressed"}},
-    };
-
-    const size_t noise_label = std::numeric_limits<size_t>::max();
-
-	//create and fill mappings of clusterID:filenames
-    std::unordered_map<size_t, std::vector<std::string>> cluster_filenames;
-
-    for (size_t index = 0; index < filenames.size(); index++) {
-        if (cluster_labels[index] == noise_label) {
-            continue;
-        }
-
-        cluster_filenames[cluster_labels[index]].push_back(
-            lowercase(filenames[index])
-        );
-    }
-
-
-	//assign each cluster a name by counting the amount of matches between each filename and the rules' keywords
+    const std::vector<size_t>& labels,
+    bool print_results)
+{
     std::vector<named_cluster> results;
 
-    for (const auto& cluster : cluster_filenames) {
-        int highest_score = 0;
-        std::string best_name;
+    // Group filenames by cluster number.
+    std::map<size_t, std::vector<std::string>> clusters;
 
-        for (const naming_rule& rule : rules) {
-            int score = 0;
+    for (size_t i = 0; i < filenames.size(); i++)
+    {
+        if (labels[i] != SIZE_MAX)
+        {
+            clusters[labels[i]].push_back(filenames[i]);
+        }
+    }
 
-            for (const std::string& filename : cluster.second) {
-                for (const std::string& keyword : rule.keywords) {
-                    if (filename.find(keyword) != std::string::npos) {
-                        score++;
-                        break;
-                    }
-                }
-            }
+    // Build the prompt.
+    std::string prompt =
+        "Choose a UNIQUE folder name for each cluster of files.\n"
+        "Use 1-3 words.\n"
+        "Do not use numbers in folder names.\n"
+        "Return ONLY valid JSON in this exact format:\n"
+        "{\"clusters\":[{\"cluster_id\":0,\"folder_name\":\"Photos\"}]}\n"
+        "Include exactly one entry for every supplied cluster.\n"
+        "Do not include explanations or markdown.\n\n";
 
-            if (score > highest_score) {
-                highest_score = score;
-                best_name = rule.category;
-            }
+    for (std::map<size_t, std::vector<std::string>>::iterator it = clusters.begin();
+         it != clusters.end(); it++)
+    {
+        prompt += "Cluster " + std::to_string(it->first) + ":\n";
+
+        for (size_t i = 0; i < it->second.size() && i < 20; i++)
+        {
+            prompt += it->second[i] + "\n";
         }
 
+        prompt += "\n";
+    }
+
+    // Build the JSON request.
+    nlohmann::json request;
+    request["model"] = "local-model";
+    request["messages"] = nlohmann::json::array();
+
+    nlohmann::json system_message;
+    system_message["role"] = "system";
+    system_message["content"] = "Name folders. Return only valid JSON.";
+    request["messages"].push_back(system_message);
+
+    nlohmann::json user_message;
+    user_message["role"] = "user";
+    user_message["content"] = prompt;
+    request["messages"].push_back(user_message);
+
+    // Send the HTTP request.
+    httplib::Client client("127.0.0.1", 8080);
+
+    httplib::Result response = client.Post(
+        "/v1/chat/completions",
+        request.dump(),
+        "application/json"
+    );
+
+    if (!response)
+    {
+        if (print_results)
+        {
+            std::cout << "Could not connect to the LLM server.\n";
+        }
+
+        return results;
+    }
+
+    if (response->status != 200)
+    {
+        if (print_results)
+        {
+            std::cout << "HTTP error: " << response->status << "\n";
+        }
+
+        return results;
+    }
+
+    // Read the server's JSON response.
+    nlohmann::json server_response =
+        nlohmann::json::parse(response->body);
+
+    std::string content =
+        server_response["choices"][0]["message"]["content"];
+
+    // The model's answer is also JSON, stored inside a string.
+    nlohmann::json answer = nlohmann::json::parse(content);
+
+    for (size_t i = 0; i < answer["clusters"].size(); i++)
+    {
         named_cluster result;
-        result.cluster_id = static_cast<int>(cluster.first);
-        result.folder_name = best_name;
+
+        result.cluster_id = answer["clusters"][i]["cluster_id"];
+        result.folder_name = answer["clusters"][i]["folder_name"];
 
         results.push_back(result);
     }
 
+    // Print each cluster and its assigned folder name.
+    if (print_results)
+    {
+        for (size_t i = 0; i < results.size(); i++)
+        {
+            std::cout << "\nCluster " << results[i].cluster_id
+                      << ": " << results[i].folder_name << "\n";
+
+            for (size_t j = 0;
+                 j < clusters[results[i].cluster_id].size(); j++)
+            {
+                std::cout << "  - "
+                          << clusters[results[i].cluster_id][j]
+                          << "\n";
+            }
+        }
+
+        std::cout << "\n";
+    }
+
     return results;
 }
-
