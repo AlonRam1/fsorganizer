@@ -28,14 +28,12 @@ std::vector<named_cluster> name_clusters(
 
     // Build the prompt.
     std::string prompt =
-        "Choose a UNIQUE folder name for each cluster of files.\n"
-        "Use 1-3 words.\n"
+        "choose a UNIQUE name for each folder based on it's contents.\n"
+        "Use 2-3 words.\n"
         "Do not use numbers in folder names.\n"
         "Return ONLY valid JSON in this exact format:\n"
-        "{\"clusters\":[{\"cluster_id\":0,\"folder_name\":\"Photos\"}]}\n"
-        "Include exactly one entry for every supplied cluster.\n"
-        "Do not include explanations or markdown.\n\n";
-
+        "{\"clusters\":[{\"cluster_id\":0,\"folder_name\":\"Photos\"}]}\n";
+        
     for (std::map<size_t, std::vector<std::string>>::iterator it = clusters.begin();
          it != clusters.end(); it++)
     {

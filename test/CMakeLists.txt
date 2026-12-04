@@ -7,7 +7,7 @@ target_link_libraries(pipeline_integration_test PRIVATE GTest::gtest_main tokeni
 include(GoogleTest)
 
 gtest_discover_tests(pipeline_integration_test
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/build
 )
 
 

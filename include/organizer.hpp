@@ -19,8 +19,8 @@ struct OrganizationResult
 
 struct OrganizerConfig
 {
-    double epsilon = 0.693;
-    std::size_t min_size = 3;
+    double epsilon = 0.74;
+    std::size_t min_size = 2;
 };
 
 class Organizer

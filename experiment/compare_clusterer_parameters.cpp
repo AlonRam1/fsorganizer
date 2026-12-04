@@ -24,7 +24,7 @@ int main(int argc, char* argv[])
 
     std::vector<double> epsilon_values;
 
-    float min_epsilon = 0.6, max_epsilon = 0.8, increment = 0.001;
+    float min_epsilon = 0.1, max_epsilon = 2, increment = 0.01;
     for (float i = min_epsilon; i <= max_epsilon; i += increment)
     {
         epsilon_values.push_back(i);
@@ -32,7 +32,7 @@ int main(int argc, char* argv[])
 
     std::vector<std::size_t> min_size_values;
 
-    std::size_t min_min_size = 3, max_min_size = 3, min_size_increment = 1;
+    std::size_t min_min_size = 2, max_min_size = 10, min_size_increment = 1;
     for (std::size_t i = min_min_size; i <= max_min_size; i += min_size_increment)
     {
         min_size_values.push_back(i);
