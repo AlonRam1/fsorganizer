@@ -19,7 +19,7 @@ struct OrganizationResult
 
 struct OrganizerConfig
 {
-    double epsilon = 0.74;
+    double epsilon = 0.6700;
     std::size_t min_size = 2;
 };
 

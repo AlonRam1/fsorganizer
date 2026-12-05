@@ -17,3 +17,5 @@ std::vector<std::vector<llama_token>> tokenize_batch(
 llama_batch create_llama_batch(
     const std::vector<std::vector<llama_token>>& token_sequences
 );
+
+std::string add_file_type_context(const std::string& filename);
