@@ -24,10 +24,11 @@ float get_organizer_accuracy(bool print_flag, std::string path)
 
     		std::cout << std::left
               		<< std::setw(45) << "Filename"
+             		<< std::setw(12) << "Cluster ID"
              		<< std::setw(20) << "Prediction"
          	     	<< "Label\n";
 		
-    		std::cout << std::string(80, '-') << "\n";
+    		std::cout << std::string(97, '-') << "\n";
 		}	
 
 		//evaluate number of correct predictions
@@ -45,6 +46,10 @@ float get_organizer_accuracy(bool print_flag, std::string path)
 			{
         		std::cout << std::left
                   		<< std::setw(45) << dataset.filenames[i]
+						<< std::setw(12)
+						<< (result.assignments[i].cluster_id == std::numeric_limits<std::size_t>::max()
+    					? "Noise"
+    					: std::to_string(result.assignments[i].cluster_id))
                 	  	<< std::setw(20) << actual_prediction
              	     	<< dataset.expected_categories[i] << "\n";
 			}
@@ -95,10 +100,11 @@ float get_organizer_accuracy_from_embeddings(
 
         std::cout << std::left
                   << std::setw(45) << "Filename"
+                  << std::setw(12) << "Cluster ID"
                   << std::setw(20) << "Prediction"
                   << "Label\n";
 
-        std::cout << std::string(80, '-') << "\n";
+        std::cout << std::string(97, '-') << "\n";
     }
 
 	//evaluate number of correct predictions
@@ -118,6 +124,10 @@ float get_organizer_accuracy_from_embeddings(
         {
             std::cout << std::left
                       << std::setw(45) << dataset.filenames[i]
+					  << std::setw(12)
+					  << (result.assignments[i].cluster_id == std::numeric_limits<std::size_t>::max()
+    				  ? "Noise"
+    				  : std::to_string(result.assignments[i].cluster_id))
                       << std::setw(20) << actual_prediction
                       << dataset.expected_categories[i] << "\n";
         }
