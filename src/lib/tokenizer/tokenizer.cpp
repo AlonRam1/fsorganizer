@@ -43,7 +43,7 @@ std::string add_file_type_context(const std::string& filename)
              file_type == "txt" ||
              file_type == "md")
     {
-        context = "written data text";
+        context = "text document";
     }
 
     // Spreadsheets
@@ -64,7 +64,7 @@ std::string add_file_type_context(const std::string& filename)
              file_type == "tiff" ||
              file_type == "webp")
     {
-        context = "static image";
+        context = "picture image";
     }
 
     // Audio
