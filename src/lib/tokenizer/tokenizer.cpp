@@ -1,13 +1,19 @@
 #include "tokenizer.hpp"
+#include "dataset.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
-// Add semantic file type context to a filename before tokenization.
-std::string add_file_type_context(const std::string& filename)
+// Add semantic file type context to a filename using the extension config.
+std::string add_file_type_context(
+    const std::string& filename,
+    const ExtensionConfig& config
+)
 {
-    size_t dot_position = filename.find_last_of('.');
+    const std::size_t dot_position = filename.find_last_of('.');
 
     // If there is no extension, return the original filename.
     if (dot_position == std::string::npos || dot_position == 0)
@@ -15,113 +21,44 @@ std::string add_file_type_context(const std::string& filename)
         return filename;
     }
 
-    std::string file_type = filename.substr(dot_position + 1);
+    // Extract the extension, including the dot.
+    std::string file_extension = filename.substr(dot_position);
 
-    std::string context;
+    // Make the extension lowercase for case-insensitive matching.
+    std::transform(
+        file_extension.begin(),
+        file_extension.end(),
+        file_extension.begin(),
+        [](unsigned char c)
+        {
+            return static_cast<char>(std::tolower(c));
+        }
+    );
 
-    // Programming / source code
-    if (file_type == "cpp" ||
-        file_type == "hpp" ||
-        file_type == "c" ||
-        file_type == "h" ||
-        file_type == "py" ||
-        file_type == "js" ||
-        file_type == "java" ||
-        file_type == "rs" ||
-        file_type == "go" ||
-        file_type == "sh")
+    // Find the matching description in the config.
+    for (std::size_t i = 0; i < config.descriptions.size(); ++i)
     {
-        context = "source code software development";
+        for (const std::string& extension : config.extensions[i])
+        {
+            if (file_extension == extension)
+            {
+                return filename + " " + config.descriptions[i];
+            }
+        }
     }
 
-    // Documents
-    else if (file_type == "pdf" ||
-             file_type == "doc" ||
-             file_type == "docx" ||
-             file_type == "odt" ||
-             file_type == "rtf" ||
-             file_type == "txt" ||
-             file_type == "md")
-    {
-        context = "text document";
-    }
-
-    // Spreadsheets
-    else if (file_type == "xls" ||
-             file_type == "xlsx" ||
-             file_type == "ods" ||
-             file_type == "csv")
-    {
-        context = "table statistics";
-    }
-
-    // Images
-    else if (file_type == "jpg" ||
-             file_type == "jpeg" ||
-             file_type == "png" ||
-             file_type == "gif" ||
-             file_type == "heic" ||
-             file_type == "tiff" ||
-             file_type == "webp")
-    {
-        context = "picture image";
-    }
-
-    // Audio
-    else if (file_type == "mp3" ||
-             file_type == "wav" ||
-             file_type == "flac" ||
-             file_type == "m4a" ||
-             file_type == "ogg")
-    {
-        context = "audio track";
-    }
-
-    // Video
-    else if (file_type == "mp4" ||
-             file_type == "mkv" ||
-             file_type == "mov" ||
-             file_type == "webm" ||
-             file_type == "avi")
-    {
-        context = "movie";
-    }
-
-    // Archives
-    else if (file_type == "zip" ||
-             file_type == "tar" ||
-             file_type == "gz" ||
-             file_type == "7z" ||
-             file_type == "rar")
-    {
-        context = "compressed data";
-    }
-
-    // Backups
-    else if (file_type == "bak" ||
-             file_type == "ab" ||
-             file_type == "img")
-    {
-        context = "backup archive";
-    }
-
-    // If the extension isn't in our rule system, leave the filename alone.
-    if (context.empty())
-    {
-        return filename;
-    }
-
-    return filename + " " + context;
+    // Unknown extension: leave the filename unchanged.
+    return filename;
 }
 
 
 std::vector<llama_token> tokenize_string(
     const llama_vocab* vocab,
     const std::string& text
-){
+)
+{
     std::vector<llama_token> tokens(text.size());
 
-    // Tokenize string.
     int token_count = llama_tokenize(
         vocab,
         text.c_str(),
@@ -162,14 +99,18 @@ std::vector<llama_token> tokenize_string(
 std::vector<std::vector<llama_token>> tokenize_batch(
     const llama_vocab* vocab,
     const std::vector<std::string>& text
-){
-    std::vector<std::vector<llama_token>> tokens;
+)
+{
+    const ExtensionConfig config =
+        load_extension_config("data/extension_descriptions.conf");
 
-    // Add semantic file type context before tokenizing each filename.
-    for (size_t i = 0; i < text.size(); i++)
+    std::vector<std::vector<llama_token>> tokens;
+    tokens.reserve(text.size());
+
+    for (const std::string& filename : text)
     {
-        std::string filename_with_context =
-            add_file_type_context(text[i]);
+        const std::string filename_with_context =
+            add_file_type_context(filename, config);
 
         tokens.push_back(
             tokenize_string(vocab, filename_with_context)
@@ -179,10 +120,10 @@ std::vector<std::vector<llama_token>> tokenize_batch(
     return tokens;
 }
 
-
 llama_batch create_llama_batch(
     const std::vector<std::vector<llama_token>>& token_sequences
-) {
+)
+{
     int32_t total_tokens = 0;
 
     if (token_sequences.empty())
@@ -209,14 +150,16 @@ llama_batch create_llama_batch(
     int32_t token_index = 0;
 
     // Copy tokens and their metadata into the batch.
-    for (size_t sequence_index = 0;
+    for (std::size_t sequence_index = 0;
          sequence_index < token_sequences.size();
-         sequence_index++)
+         ++sequence_index)
     {
         const std::vector<llama_token>& sequence =
             token_sequences[sequence_index];
 
-        for (size_t position = 0; position < sequence.size(); position++)
+        for (std::size_t position = 0;
+             position < sequence.size();
+             ++position)
         {
             batch.token[token_index] = sequence[position];
             batch.pos[token_index] = static_cast<llama_pos>(position);
@@ -227,7 +170,7 @@ llama_batch create_llama_batch(
 
             batch.logits[token_index] = 1;
 
-            token_index++;
+            ++token_index;
         }
     }
 
