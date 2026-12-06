@@ -24,7 +24,7 @@ int main(int argc, char* argv[])
 
     std::vector<double> epsilon_values;
 
-    float min_epsilon = 0.67, max_epsilon = 74, increment = 0.001;
+    float min_epsilon = 0.71, max_epsilon = 0.73, increment = 0.0001;
     for (float i = min_epsilon; i <= max_epsilon; i += increment)
     {
         epsilon_values.push_back(i);

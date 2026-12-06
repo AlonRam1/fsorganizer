@@ -38,7 +38,6 @@ std::vector<named_cluster> name_clusters(
     "Rules:\n"
     "give each cluster one name.\n"
     "- Use 1-3 words.\n"
-    "- Infer the dominant category or purpose from the filenames.\n"
     "- Consider filename meanings, file extensions, and shared themes.\n"  
     "- Do not let one or two unusual filenames determine the entire name.\n"
     "\n"
