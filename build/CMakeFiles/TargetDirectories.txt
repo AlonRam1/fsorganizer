@@ -1,3 +1,4 @@
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/main.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/package.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/package_source.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/CMakeFiles/test.dir
@@ -51,6 +52,12 @@
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/CMakeFiles/test.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/CMakeFiles/edit_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/evaluation/CMakeFiles/rebuild_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/file_manager.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/package.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/package_source.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/test.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/edit_cache.dir
+/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/CMakeFiles/rebuild_cache.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/clusterer_accuracy.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/compare_clusterer_parameters.dir
 /home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/CMakeFiles/package.dir

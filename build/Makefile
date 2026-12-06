@@ -147,6 +147,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named main
+
+# Build rule for target.
+main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 main
+.PHONY : main
+
+# fast build rule for target.
+main/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/build
+.PHONY : main/fast
+
+#=============================================================================
 # Target rules for targets named tokenizer
 
 # Build rule for target.
@@ -251,6 +264,19 @@ evaluation/fast:
 .PHONY : evaluation/fast
 
 #=============================================================================
+# Target rules for targets named file_manager
+
+# Build rule for target.
+file_manager: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 file_manager
+.PHONY : file_manager
+
+# fast build rule for target.
+file_manager/fast:
+	$(MAKE) $(MAKESILENT) -f src/lib/file_manager/CMakeFiles/file_manager.dir/build.make src/lib/file_manager/CMakeFiles/file_manager.dir/build
+.PHONY : file_manager/fast
+
+#=============================================================================
 # Target rules for targets named clusterer_accuracy
 
 # Build rule for target.
@@ -289,6 +315,30 @@ pipeline_integration_test/fast:
 	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/pipeline_integration_test.dir/build.make test/CMakeFiles/pipeline_integration_test.dir/build
 .PHONY : pipeline_integration_test/fast
 
+src/app/main.o: src/app/main.cpp.o
+.PHONY : src/app/main.o
+
+# target to build an object file
+src/app/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/app/main.cpp.o
+.PHONY : src/app/main.cpp.o
+
+src/app/main.i: src/app/main.cpp.i
+.PHONY : src/app/main.i
+
+# target to preprocess a source file
+src/app/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/app/main.cpp.i
+.PHONY : src/app/main.cpp.i
+
+src/app/main.s: src/app/main.cpp.s
+.PHONY : src/app/main.s
+
+# target to generate assembly for a file
+src/app/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/app/main.cpp.s
+.PHONY : src/app/main.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -306,11 +356,16 @@ help:
 	@echo "... dataset"
 	@echo "... embedder"
 	@echo "... evaluation"
+	@echo "... file_manager"
+	@echo "... main"
 	@echo "... namer"
 	@echo "... organizer"
 	@echo "... pipeline_integration_test"
 	@echo "... tokenizer"
 	@echo "... tuning"
+	@echo "... src/app/main.o"
+	@echo "... src/app/main.i"
+	@echo "... src/app/main.s"
 .PHONY : help
 
 

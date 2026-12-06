@@ -84,6 +84,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/home/big_poppa/Desktop/personal-projects/fsorganizer/build/src/lib/file_manager/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/home/big_poppa/Desktop/personal-projects/fsorganizer/build/experiment/cmake_install.cmake")
 endif()
 

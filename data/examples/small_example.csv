@@ -1,0 +1,12 @@
+filename,expected_category
+archive.zip, .
+budget.csv, .
+family.png, .
+main.cpp, .
+notes.txt, .
+report.pdf, .
+script.py, .
+song.mp3, .
+utils.hpp, .
+vacation.jpg, .
+video.mp4, .
