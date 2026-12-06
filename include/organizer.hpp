@@ -19,8 +19,10 @@ struct OrganizationResult
 
 struct OrganizerConfig
 {
-    double epsilon = 0.8755;
-    std::size_t min_size = 2;
+    double epsilon;
+    std::size_t min_size;
+
+	OrganizerConfig(double epsilon = 0.8755, std::size_t min_size = 2);
 };
 
 class Organizer
@@ -33,13 +35,23 @@ class Organizer
 
 		OrganizationResult organize(
 			const std::vector<std::string>& filenames,
-			OrganizerConfig config = OrganizerConfig()
+			OrganizerConfig config
 			);
+
+		OrganizationResult organize(
+			const std::vector<std::string>& filenames
+			);
+
 
 		OrganizationResult organize_embeddings(
 				 	std::vector<std::vector<float>> embeddings,
 					const std::vector<std::string>& filenames,
-					OrganizerConfig config = OrganizerConfig()
+					OrganizerConfig config
+		);
+
+		OrganizationResult organize_embeddings(
+				 	std::vector<std::vector<float>> embeddings,
+					const std::vector<std::string>& filenames
 		);
 
 		std::vector<std::vector<float>> organize_filenames(
