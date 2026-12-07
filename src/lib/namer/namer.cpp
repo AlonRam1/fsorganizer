@@ -32,24 +32,19 @@ std::vector<named_cluster> name_clusters(
 	
 
 	std::string prompt =
-    "You will receive multiple clusters of filenames. Each cluster must "
-    "receive one descriptive folder name.\n"
+    "give each group of file names a folder name."
+	"- each group must have a name.\n"
+    "- Consider file extensions, and shared themes.\n"  
     "\n"
-    "Rules:\n"
-    "give each cluster one name.\n"
-    "- Use 1-3 words.\n"
-    "- Consider filename meanings, file extensions, and shared themes.\n"  
-    "- Do not let one or two unusual filenames determine the entire name.\n"
-    "\n"
-    "Return ONLY one valid JSON object with this exact structure:\n"
+    "Return ONLY one valid JSON object:\n"
     "{\n"
     "  \"clusters\": [\n"
-    "    {\"cluster_id\": 0, \"folder_name\": \"Finance\"},\n"
-    "    {\"cluster_id\": 1, \"folder_name\": \"Archives\"}\n"
+    "    {\"cluster_id\": 0, \"folder_name\": \"[name1]\"},\n"
+    "    {\"cluster_id\": 1, \"folder_name\": \"[name2]\"}\n"
     "  ]\n"
     "}\n"
     "\n"  
-    "Do not include Markdown, explanations, or any text outside the JSON.\n"
+    "Do not include anything else.\n"
     "\n";
         
     for (std::map<size_t, std::vector<std::string>>::iterator it = clusters.begin();
