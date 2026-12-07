@@ -71,7 +71,7 @@ std::vector<std::string> list_files(
 
 void write_files(
     const std::filesystem::path& directory,
-    const OrganizationResult& result,
+    OrganizationResult& result,
     bool dry_run)
 {
     validate_directory(directory);
@@ -80,20 +80,16 @@ void write_files(
     std::unordered_set<std::string> seen_destinations;
 
     // Validate the entire plan before making changes
-    for (const auto& assignment : result.assignments)
+    for (auto& assignment : result.assignments)
     {
         if (!is_single_name(assignment.filename))
         {
-            throw std::runtime_error(
-                "Invalid filename: " + assignment.filename
-            );
+            throw std::runtime_error("Invalid filename: " + assignment.filename);
         }
 
         if (!is_single_name(assignment.folder_name))
         {
-            throw std::runtime_error(
-                "Invalid folder name: " + assignment.folder_name
-            );
+                assignment.folder_name = "misc";
         }
 
         if (!seen_sources.insert(assignment.filename).second)

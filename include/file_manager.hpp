@@ -14,6 +14,6 @@ std::vector<std::string> list_files(
 
 void write_files(
     const std::filesystem::path& directory,
-    const OrganizationResult& result,
+    OrganizationResult& result,
     bool dry_run = true);
 
