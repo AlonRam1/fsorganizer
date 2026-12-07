@@ -9,7 +9,7 @@
 #include <map>
 #include <limits>
 
-float get_organizer_accuracy(bool print_flag, std::string path)
+void get_organizer_accuracy(bool print_flag, std::string path)
 {
     	// run organizer on dataset
     	ExampleDataset dataset = load_dataset(path);
@@ -25,8 +25,7 @@ float get_organizer_accuracy(bool print_flag, std::string path)
     		std::cout << std::left
               		<< std::setw(45) << "Filename"
              		<< std::setw(12) << "Cluster ID"
-             		<< std::setw(20) << "Prediction"
-         	     	<< "Label\n";
+             		<< std::setw(20) << "Prediction\n";
 		
     		std::cout << std::string(97, '-') << "\n";
 		}	
@@ -50,26 +49,13 @@ float get_organizer_accuracy(bool print_flag, std::string path)
 						<< (result.assignments[i].cluster_id == std::numeric_limits<std::size_t>::max()
     					? "Noise"
     					: std::to_string(result.assignments[i].cluster_id))
-                	  	<< std::setw(20) << actual_prediction
-             	     	<< dataset.expected_categories[i] << "\n";
+                	  	<< std::setw(20) << actual_prediction << "\n";
 			}
     	}
-		
-		//print final results
-		float accuracy = (100.0 * correct_predictions / num_of_samples);
-
-		if(print_flag)
-		{
-			std::cout << "accuracy: "
-          		<< accuracy
-         	 	<< "%\n";   
-		}
-
-		return accuracy;
 }
 
 
-float get_organizer_accuracy_from_embeddings(
+void get_organizer_accuracy_from_embeddings(
     const bool print_flag,
     const std::string& path,
     const std::vector<std::vector<float>>& embeddings,
@@ -101,8 +87,7 @@ float get_organizer_accuracy_from_embeddings(
         std::cout << std::left
                   << std::setw(45) << "Filename"
                   << std::setw(12) << "Cluster ID"
-                  << std::setw(20) << "Prediction"
-                  << "Label\n";
+                  << std::setw(20) << "Prediction\n";
 
         std::cout << std::string(97, '-') << "\n";
     }
@@ -128,25 +113,9 @@ float get_organizer_accuracy_from_embeddings(
 					  << (result.assignments[i].cluster_id == std::numeric_limits<std::size_t>::max()
     				  ? "Noise"
     				  : std::to_string(result.assignments[i].cluster_id))
-                      << std::setw(20) << actual_prediction
-                      << dataset.expected_categories[i] << "\n";
+                      << std::setw(20) << actual_prediction << "\n";
         }
     }
-
-	//print results
-    float accuracy = 0.0f;
-
-    if (num_of_samples > 0)
-    {
-        accuracy = 100.0f * correct_predictions / num_of_samples;
-    }
-
-    if (print_flag)
-    {
-        std::cout << "accuracy: " << accuracy << "%\n";
-    }
-
-    return accuracy;
 }
 
 double adjusted_rand_index(

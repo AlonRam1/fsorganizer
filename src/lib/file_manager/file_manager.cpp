@@ -27,7 +27,7 @@ void validate_directory(const std::filesystem::path& directory)
     }
 }
 
-//accept a single filename or folder name, not a path
+//check valid file/folder string representation
 bool is_single_name(const std::string& name)
 {
     if (name.empty())
@@ -43,7 +43,6 @@ bool is_single_name(const std::string& name)
 }
 
 //read filenames from a directory
-
 std::vector<std::string> list_files(
     const std::filesystem::path& directory)
 {
@@ -68,7 +67,6 @@ std::vector<std::string> list_files(
 }
 
 //organize files using OrganizationResult
-
 void write_files(
     const std::filesystem::path& directory,
     OrganizationResult& result,

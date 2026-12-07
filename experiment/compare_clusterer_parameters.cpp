@@ -91,20 +91,12 @@ int main(int argc, char* argv[])
             }
 
             std::size_t cluster_count = cluster_labels.size();
-
-            float accuracy = get_organizer_accuracy_from_embeddings(
-                false,
-                path,
-                embeddings,
-                config
-            );
-
+ 
             std::cout << "epsilon: " << epsilon
                       << " | min_size: " << min_size
                       << " | clusters: " << cluster_count
                       << " | ARI: " << ari
                       << " | noise: " << noise_count
-                      << " | accuracy: " << accuracy
                       << "%\n";
         }
     }

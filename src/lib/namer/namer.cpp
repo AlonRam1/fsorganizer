@@ -27,10 +27,6 @@ std::vector<named_cluster> name_clusters(
     }
 
     // Build the prompt.
-    
-
-	
-
 	std::string prompt =
     "give each group of file names a folder name."
 	"- each group must have a name.\n"

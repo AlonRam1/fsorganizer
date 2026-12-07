@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-// Add semantic file type context to a filename using the extension config.
+//add semantic file type context to a filename using the extension config
 std::string add_file_type_context(
     const std::string& filename,
     const ExtensionConfig& config
@@ -15,7 +15,7 @@ std::string add_file_type_context(
 {
     const std::size_t dot_position = filename.find_last_of('.');
 
-    // If there is no extension, return the original filename.
+    //if there is no extension, return the original filename
     if (dot_position == std::string::npos || dot_position == 0)
     {
         return filename;
@@ -24,7 +24,7 @@ std::string add_file_type_context(
     // Extract the extension, including the dot.
     std::string file_extension = filename.substr(dot_position);
 
-    // Make the extension lowercase for case-insensitive matching.
+    //make the extension lowercase for case-insensitive matching
     std::transform(
         file_extension.begin(),
         file_extension.end(),
@@ -35,7 +35,7 @@ std::string add_file_type_context(
         }
     );
 
-    // Find the matching description in the config.
+    //find the matching description in the config
     for (std::size_t i = 0; i < config.descriptions.size(); ++i)
     {
         for (const std::string& extension : config.extensions[i])
@@ -47,7 +47,7 @@ std::string add_file_type_context(
         }
     }
 
-    // Unknown extension: leave the filename unchanged.
+    //unknown extension: leave the filename unchanged
     return filename;
 }
 
@@ -69,7 +69,7 @@ std::vector<llama_token> tokenize_string(
         false
     );
 
-    // If the token buffer is too small, resize it and try again.
+    //if the token buffer is too small, resize it and try again.
     if (token_count < 0)
     {
         tokens.resize(-token_count);
@@ -133,13 +133,13 @@ llama_batch create_llama_batch(
         );
     }
 
-    // Calculate the total number of tokens across all sequences.
+    //calculate the total number of tokens across all sequences.
     for (const std::vector<llama_token>& sequence : token_sequences)
     {
         total_tokens += static_cast<int32_t>(sequence.size());
     }
 
-    // Create a batch for token IDs.
+    //create a batch for token IDs.
     llama_batch batch = llama_batch_init(total_tokens, 0, 1);
 
     if (total_tokens > 0 && batch.token == nullptr)
@@ -149,7 +149,7 @@ llama_batch create_llama_batch(
 
     int32_t token_index = 0;
 
-    // Copy tokens and their metadata into the batch.
+    //copy tokens and their metadata into the batch.
     for (std::size_t sequence_index = 0;
          sequence_index < token_sequences.size();
          ++sequence_index)
